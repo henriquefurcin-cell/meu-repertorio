@@ -1,0 +1,10 @@
+MEU REPERTORIO 3.1
+
+Atualize o arquivo index.html na raiz do repositorio GitHub Pages.
+Antes, exporte um backup das musicas pelo Menu.
+
+Novidades: historico local de gravacoes via IndexedDB, reproduzir, baixar, excluir, classificar manualmente como Boa/Media/Ruim, e aprovar uma referencia por musica.
+
+ATENCAO: classificacao manual, nao e analise de IA. Acompanhamento automatico por voz e analise vocal ainda nao foram implementados.
+
+O historico local fica neste navegador e pode ser apagado se os dados do site forem limpos. Baixe gravacoes importantes.
