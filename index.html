@@ -690,13 +690,13 @@ header:after{content:"";position:absolute;pointer-events:none;z-index:0;left:18%
 #rlyrics .rline.r410-current:not(.chordonly){background:#271b39!important;border-left:3px solid #ac78df!important;color:#f6eaff!important}
 </style>
 <script id="v410-rehearsal-voice">
-(()=>{
-const $=id=>document.getElementById(id), song=$('rsong'), reader=$('rlyrics'), start=$('rehearsalToggle');
+(()=>{'use strict';
+const $=id=>document.getElementById(id),song=$('rsong'),reader=$('rlyrics'),start=$('rehearsalToggle');
 if(!song||!reader||!start)return;
 const btn=document.createElement('button');btn.id='r410Voice';btn.type='button';btn.textContent='🎤 Acompanhar por voz';
-const status=document.createElement('div');status.id='r410Status';status.textContent='Ensaio: acompanhamento manual ou por voz.';
+const status=document.createElement('div');status.id='r410Status';status.textContent='Selecione uma música e ative o microfone.';
 start.parentElement.insertAdjacentElement('afterend',btn);btn.insertAdjacentElement('afterend',status);
-let recog=null,enabled=false,gen=0,retries=0,retryTimer=null,groups=[],position=-1,lastAdvance=0,candidate=-1,candidateAt=0,buffer='',bufferAt=0,lastFinal='',songId='';
+let recog=null,enabled=false,gen=0,retries=0,retryTimer=null,groups=[],position=-1,lastAdvance=0,candidate=-1,candidateAt=0,buffer='',bufferAt=0,lastPhrase='',songId='';
 const normalize=x=>String(x||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/\[[^\]]+\]/g,' ').replace(/[^a-z0-9\s]/g,' ').replace(/\s+/g,' ').trim();
 const words=x=>normalize(x).split(' ').filter(w=>w.length>1);
 const stopWords=new Set(['que','com','uma','para','por','dos','das','como','mais','ela','ele','estou','voce','quando','tudo','esse','essa','aqui','meu','seu','nos','tem','vou','foi','era','sou','sao','uns','nas','aos']);
@@ -704,34 +704,20 @@ const meaningful=w=>w.length>=3&&!stopWords.has(w);
 function similar(a,b){if(a===b)return 1;if(a.length<5||b.length<5||Math.abs(a.length-b.length)>1)return 0;let edits=0,i=0,j=0;while(i<a.length&&j<b.length){if(a[i]===b[j]){i++;j++;continue}if(++edits>1)return 0;if(a.length>b.length)i++;else if(b.length>a.length)j++;else{i++;j++}}return edits+(a.length-i)+(b.length-j)<=1?.77:0}
 function scoreGroup(target,spoken){const useful=target.filter(meaningful),heard=spoken.filter(meaningful);if(!useful.length||!heard.length)return {score:0,hits:0};const used=new Set();let hits=0,weight=0;for(const w of useful){let best=0,idx=-1;heard.forEach((h,i)=>{if(used.has(i))return;const v=similar(w,h);if(v>best){best=v;idx=i}});if(best>=.75){used.add(idx);hits++;weight+=best}}return {score:weight/Math.max(1,Math.min(useful.length,heard.length)),hits}}
 function clear(){reader.querySelectorAll('.rline').forEach(n=>n.classList.remove('r410-current','r410-next'))}
-function build(){reader.querySelectorAll('.rline.sel').forEach(n=>n.classList.remove('sel'));groups=[];position=-1;candidate=-1;buffer='';lastFinal='';lastAdvance=0;songId=song.value;const nodes=[...reader.querySelectorAll('.rline')];for(let i=0;i<nodes.length;i++){const node=nodes[i],raw=node.textContent||'';if(node.classList.contains('chordonly')||!raw.trim())continue;const ws=words(raw.replace(/\b[A-G](?:#|b)?(?:m|7|maj|sus|dim|add|\d)*\b/g,' '));if(!ws.length)continue;const previous=groups[groups.length-1];if(ws.length<=2&&previous&&previous.words.length>=4&&!/[.!?:;]\s*$/.test(previous.raw)){previous.indices.push(i);previous.words.push(...ws);previous.raw+=' '+raw}else groups.push({start:i,indices:[i],words:ws,raw})}clear()}
-function mark(g){clear();reader.querySelectorAll('.rline.sel').forEach(n=>n.classList.remove('sel'));const nodes=reader.querySelectorAll('.rline');g.indices.forEach(i=>nodes[i]?.classList.add('r410-current'));const next=groups[position+1];next?.indices.forEach(i=>nodes[i]?.classList.add('r410-next'));const node=nodes[g.start];if(node){const top=node.getBoundingClientRect().top+window.scrollY;const anchor=window.innerHeight*.20;window.scrollTo({top:Math.max(0,top-anchor),behavior:'smooth'})} $('rlineStatus').textContent='Verso '+(position+1)+' de '+groups.length+' · acompanhamento por voz'}
-function choose(heard,finalResult){if(!enabled)return;const now=Date.now(),phrase=normalize(heard);if(!phrase)return;if(now-bufferAt>4800)buffer='';bufferAt=now;if(finalResult&&phrase!==lastFinal){buffer=(buffer+' '+phrase).trim().split(' ').slice(-18).join(' ');lastFinal=phrase}const heardWords=words(phrase).slice(-24),contextWords=words(buffer).slice(-24);if(!heardWords.length||now-lastAdvance<350)return;let best=null;const from=Math.max(0,position<0?0:position);let to=from;
- const nodes=[...reader.querySelectorAll('.rline')];
- const stanzaOf=(idx)=>{let n=0,blank=false;for(let k=0;k<=idx;k++){if(!nodes[k]?.textContent.trim()){if(!blank)n++;blank=true}else blank=false}return n};
- const base=position>=0?stanzaOf(groups[position].start):0;
- while(to<groups.length&&to<from+12&&stanzaOf(groups[to].start)<=base+2)to++;
- if(to===from)to=Math.min(groups.length,from+3);for(let gi=from;gi<to;gi++){const g=groups[gi],direct=scoreGroup(g.words,heardWords),combined=scoreGroup(g.words,contextWords),e=direct.score>=combined.score?direct:combined,distance=gi-position;if(e.hits<(distance>=4?2:1)||e.score<(distance>=4?.48:distance>=2?.43:.34))continue;const rank=e.score+Math.min(e.hits,4)*.12-Math.max(0,distance-1)*.045-(distance===0?.10:0);if(!best||rank>best.rank)best={gi,g,distance,rank,hits:e.hits,score:e.score}}
-if(!best){status.textContent='Microfone ativo · aguardando palavras do próximo verso...';return}if(best.gi===position)return;const strong=best.hits>=3&&best.score>=.68;if(best.distance>=4&&!strong){if(candidate!==best.gi||now-candidateAt>3500){candidate=best.gi;candidateAt=now;status.textContent='Microfone ativo · confirmando verso adiante...';return}}candidate=-1;position=best.gi;lastAdvance=now;buffer='';mark(best.g);status.textContent='Acompanhando verso '+(position+1)+' de '+groups.length+'.'}
+function build(){groups=[];position=-1;candidate=-1;buffer='';lastPhrase='';lastAdvance=0;songId=song.value;const nodes=[...reader.querySelectorAll('.rline')];for(let i=0;i<nodes.length;i++){const node=nodes[i],raw=node.textContent||'';if(node.classList.contains('chordonly')||!raw.trim())continue;const ws=words(raw.replace(/\b[A-G](?:#|b)?(?:m|7|maj|sus|dim|add|\d)*\b/g,' '));if(!ws.length)continue;const prev=groups[groups.length-1];if(ws.length<=2&&prev&&prev.words.length>=4&&!/[.!?:;]\s*$/.test(prev.raw)){prev.indices.push(i);prev.words.push(...ws);prev.raw+=' '+raw}else groups.push({start:i,indices:[i],words:ws,raw})}clear()}
+function mark(g){clear();reader.querySelectorAll('.rline.sel').forEach(n=>n.classList.remove('sel'));const nodes=reader.querySelectorAll('.rline');g.indices.forEach(i=>nodes[i]?.classList.add('r410-current'));const next=groups[position+1];next?.indices.forEach(i=>nodes[i]?.classList.add('r410-next'));const node=nodes[g.start];if(node){const top=node.getBoundingClientRect().top+window.scrollY;window.scrollTo({top:Math.max(0,top-window.innerHeight*.20),behavior:'smooth'})}const label=$('rlineStatus');if(label)label.textContent='Verso '+(position+1)+' de '+groups.length+' · acompanhamento por voz'}
+function choose(heard,finalResult){if(!enabled)return;const now=Date.now(),phrase=normalize(heard);if(!phrase)return;if(now-bufferAt>4800)buffer='';bufferAt=now;if(finalResult&&phrase!==lastPhrase)buffer=(buffer+' '+phrase).trim().split(' ').slice(-18).join(' ');lastPhrase=phrase;const heardWords=words(phrase).slice(-24),contextWords=words(buffer).slice(-24);if(!heardWords.length||now-lastAdvance<350)return;
+// Mesma janela progressiva e mesmos pesos do acompanhamento do Repertório.
+const from=Math.max(0,position+1),to=Math.min(groups.length,Math.max(8,position+9));let best=null;
+for(let gi=from;gi<to;gi++){const g=groups[gi],direct=scoreGroup(g.words,heardWords),combined=scoreGroup(g.words,contextWords),e=direct.score>=combined.score?direct:combined,distance=gi-position;const minHits=distance>=4?2:1,minScore=distance>=4?.48:distance>=2?.43:.34;if(e.hits<minHits||e.score<minScore)continue;const rank=e.score+Math.min(e.hits,4)*.12-Math.max(0,distance-1)*.012;if(!best||rank>best.rank)best={gi,g,distance,rank,hits:e.hits,score:e.score}}
+if(!best){status.textContent='Microfone ativo · procurando os próximos versos...';return}const strong=best.hits>=3&&best.score>=.68;if(best.distance>=4&&!strong){if(candidate!==best.gi||now-candidateAt>3500){candidate=best.gi;candidateAt=now;status.textContent='Microfone ativo · confirmando verso adiante...';return}}candidate=-1;position=best.gi;lastAdvance=now;buffer='';mark(best.g);status.textContent='Acompanhando verso '+(position+1)+' de '+groups.length+'.'}
 function stop(message='Acompanhamento por voz desligado.'){enabled=false;gen++;clearTimeout(retryTimer);retryTimer=null;const r=recog;recog=null;if(r){r.onend=null;r.onerror=null;try{r.stop()}catch{}}btn.classList.remove('on');btn.textContent='🎤 Acompanhar por voz';clear();status.textContent=message}
-function begin(recover=false){const API=window.SpeechRecognition||window.webkitSpeechRecognition;if(!API){status.textContent='Reconhecimento de voz indisponível neste navegador.';return}if(!recover){stop('Preparando...');build();retries=0}try{const r=new API(),generation=++gen;r.lang='pt-BR';r.continuous=true;r.interimResults=true;r.maxAlternatives=1;recog=r;enabled=true;btn.classList.add('on');btn.textContent='■ Parar voz';r.onresult=e=>{if(!enabled||generation!==gen)return;retries=0;for(let i=e.resultIndex;i<e.results.length;i++){const result=e.results[i];if(result[0]?.transcript)choose(result[0].transcript,result.isFinal)}};r.onerror=e=>{if(!enabled||generation!==gen)return;const err=e.error||'erro';if(['not-allowed','service-not-allowed','audio-capture','network','language-not-supported'].includes(err))stop('Microfone indisponível: '+err);else status.textContent='Reconhecimento: '+err};r.onend=()=>{if(!enabled||generation!==gen)return;recog=null;if(document.hidden){stop('Microfone pausado ao sair da tela.');return}if(retries>=3){stop('Microfone interrompido. Toque para reativar.');return}const wait=[500,1200,2500][retries++];status.textContent='Retomando microfone...';retryTimer=setTimeout(()=>{if(enabled&&generation===gen)begin(true)},wait)};r.start();status.textContent='Microfone ativo · procurando o verso cantado.'}catch(e){stop('Falha ao iniciar microfone: '+e.message)}}
-reader.addEventListener('click',e=>{
- const node=e.target.closest('.rline');if(!node||!reader.contains(node))return;
- const index=[...reader.querySelectorAll('.rline')].indexOf(node);
- if(index<0)return;
- if(!enabled)return; // keep existing manual selection when voice mode is off
- e.stopImmediatePropagation();
- let gi=groups.findIndex(g=>g.indices.includes(index));
- if(gi<0)gi=groups.findIndex(g=>g.start>=index);
- if(gi<0)return;
- position=gi;candidate=-1;buffer='';lastFinal='';lastAdvance=Date.now();
- mark(groups[gi]);status.textContent='Posição corrigida pelo toque · retomando reconhecimento por voz.';
-},true);
+function begin(recover=false){const API=window.SpeechRecognition||window.webkitSpeechRecognition;if(!API){status.textContent='Reconhecimento de voz indisponível neste navegador.';return}if(!recover){stop('Preparando microfone...');build();retries=0;if(!groups.length){status.textContent='Escolha uma música com letra para acompanhar.';return}}try{const r=new API(),generation=++gen;r.lang='pt-BR';r.continuous=true;r.interimResults=true;r.maxAlternatives=1;recog=r;enabled=true;btn.classList.add('on');btn.textContent='■ Parar voz';r.onresult=e=>{if(!enabled||generation!==gen)return;retries=0;for(let i=e.resultIndex;i<e.results.length;i++){const result=e.results[i];if(result[0]?.transcript)choose(result[0].transcript,result.isFinal)}};r.onerror=e=>{if(!enabled||generation!==gen)return;const err=e.error||'erro';if(['not-allowed','service-not-allowed','audio-capture','network','language-not-supported'].includes(err))stop('Microfone indisponível: '+err);else status.textContent='Reconhecimento: '+err};r.onend=()=>{if(!enabled||generation!==gen)return;recog=null;if(document.hidden){stop('Microfone pausado ao sair da tela.');return}if(retries>=3){stop('Microfone interrompido. Toque para reativar.');return}const wait=[500,1200,2500][retries++];status.textContent='Retomando microfone...';retryTimer=setTimeout(()=>{if(enabled&&generation===gen)begin(true)},wait)};r.start();status.textContent='Microfone ativo · procurando o verso cantado.'}catch(e){stop('Falha ao iniciar microfone: '+e.message)}}
+reader.addEventListener('click',e=>{const node=e.target.closest('.rline');if(!node||!reader.contains(node)||!enabled)return;e.stopImmediatePropagation();const index=[...reader.querySelectorAll('.rline')].indexOf(node);let gi=groups.findIndex(g=>g.indices.includes(index));if(gi<0)gi=groups.findIndex(g=>g.start>=index);if(gi<0)return;position=gi;candidate=-1;buffer='';lastPhrase='';lastAdvance=Date.now();mark(groups[gi]);status.textContent='Posição corrigida pelo toque.'},true);
 btn.onclick=()=>{if(enabled)stop();else{window.mrVoice?.stop();begin()}};
-song.addEventListener('change',()=>{if(enabled){stop('Música alterada. Toque para ativar a voz novamente.')}else clear()});
-
-$('recordToggle')?.addEventListener('click',()=>{if(enabled)stop('Voz pausada durante a gravação de áudio.')});
-document.querySelectorAll('[data-tab]').forEach(b=>b.addEventListener('click',()=>{if(enabled)stop('Acompanhamento pausado ao mudar de área.')}));
+song.addEventListener('change',()=>{if(enabled)stop('Música alterada. Reative a voz.');else clear()});
+$('recordToggle')?.addEventListener('click',()=>{if(enabled)stop('Voz pausada durante a gravação.')});
+document.querySelectorAll('[data-tab]').forEach(b=>b.addEventListener('click',()=>{if(enabled)stop('Acompanhamento pausado.') }));
 document.addEventListener('visibilitychange',()=>{if(document.hidden&&enabled)stop('Microfone pausado ao sair da tela.')});
 })();
 </script>
@@ -994,4 +980,15 @@ setTimeout(()=>{if(!voice?.classList.contains('on'))reader.querySelectorAll('.rl
 <script id="v421-rehearsal-layout-script">
 (()=>{'use strict';const root=document.querySelector('#v3rehearsal .rehearsal-toolbar');const record=document.getElementById('recordToggle');const voice=document.getElementById('r410Voice');const folds=root?.querySelector('.r38-folds');if(!root||!record||!voice||!folds)return;const row=document.createElement('div');row.className='r421-bottom-actions';row.append(record,voice);folds.insertAdjacentElement('afterend',row);})();
 </script>
+
+<style id="v422-final-layout">
+/* Rodapé compacto: regras finais prevalecem sobre estilos antigos. */
+#v3rehearsal .r421-bottom-actions{display:grid!important;grid-template-columns:minmax(0,1fr) minmax(0,1fr)!important;gap:7px!important;margin:4px 0 0!important;padding-top:7px!important}
+#v3rehearsal .r421-bottom-actions #recordToggle,#v3rehearsal .r421-bottom-actions #r410Voice{display:flex!important;align-items:center!important;justify-content:center!important;min-height:34px!important;height:38px!important;max-height:38px!important;padding:5px 6px!important;font-size:11px!important;font-weight:600!important;line-height:1.1!important;border-radius:10px!important;white-space:nowrap!important;overflow:hidden!important;text-overflow:ellipsis!important;box-shadow:none!important;letter-spacing:-.2px!important}
+#v3rehearsal .rehearsal-toolbar{gap:6px!important;padding:11px!important}
+#v3rehearsal .r38-secondary button{min-height:33px!important;padding:5px!important}
+#v3rehearsal .r38-folds button{min-height:36px!important;padding:5px!important}
+#v3rehearsal #r410Status{font-size:10px!important;line-height:1.3!important}
+#v3rehearsal #rlyrics .rline:not(.chordonly).r410-current{background:#422856!important;color:#ffdc69!important;border-left:3px solid #c98aff!important}
+</style>
 </body></html>
