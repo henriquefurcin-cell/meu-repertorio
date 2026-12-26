@@ -22,7 +22,7 @@
 <div class="panel r38-history" id="historyPanel" hidden><div class="line-actions"><strong>Gravações e referências</strong><button id="refreshRecordings" type="button">Atualizar</button></div><p class="r-status">Áudios ficam neste navegador. Exporte gravações importantes para não perdê-las.</p><div id="recordingsList" class="recordings-list"><span class="r-status">Carregando histórico...</span></div><div class="info-banner">A avaliação automática por IA ainda não está disponível. As avaliações e referências atuais são manuais.</div></div>
 </section>
 <section id="v3tuner" class="rehearse-section"><div class="panel"><h2 class="rehearse-title">Afinador cromático</h2><div class="rehearse-sub">Usa o microfone do celular · voz, viola ou violão</div><div class="tuner-note" id="tunerNote">—</div><div class="tuner-detune" id="tunerCents">Aguardando microfone</div><div class="meter"><div class="needle" id="tunerNeedle"></div></div><button id="tunerToggle" class="primary" style="width:100%">🎤 Iniciar afinador</button><p class="r-status" id="tunerState">Disponível com permissão de microfone em uma página HTTPS.</p><div class="info-banner">Afinador cromático para voz e instrumentos. Sem avaliação durante o modo Tocar.</div></div></section>
-<section id="v3menu" class="rehearse-section"><div class="hidden"><button id="exportBtn">Exportar backup</button><input type="file" id="importFile" accept="application/json,.json"></div><div class="panel"><h2 class="rehearse-title">Meu Repertório</h2><div class="menurow"><span>Músicas e cifras</span><button id="menuLibrary">Abrir</button></div><div class="menurow"><span>Exportar backup</span><button id="menuBackup">Exportar</button></div><div class="menurow"><span>Importar backup</span><button id="menuImport">Importar</button></div><div class="menurow"><span>Versão</span><span class="r-status">4.4 · Violeta noturno</span></div><div class="menurow"><span>IA Musical</span><span class="r-status">Integração futura</span></div></div></section>
+<section id="v3menu" class="rehearse-section"><div class="hidden"><button id="exportBtn">Exportar backup</button><input type="file" id="importFile" accept="application/json,.json"></div><div class="panel"><h2 class="rehearse-title">Meu Repertório</h2><div class="menurow"><span>Músicas e cifras</span><button id="menuLibrary">Abrir</button></div><div class="menurow"><span>Exportar backup</span><button id="menuBackup">Exportar</button></div><div class="menurow"><span>Importar backup</span><button id="menuImport">Importar</button></div><div class="menurow"><span>Versão</span><span class="r-status">4.5 · Violeta noturno</span></div><div class="menurow"><span>IA Musical</span><span class="r-status">Integração futura</span></div></div></section>
 <nav class="navigation" aria-label="Navegação principal"><button class="navitem active" data-tab="library"><span class="ico">♫</span>Músicas</button><button class="navitem" data-tab="v3rehearsal"><span class="ico">🎙</span>Ensaio</button><button class="navitem" data-tab="v3tuner"><span class="ico">♬</span>Afinador</button><button class="navitem" data-tab="v3menu"><span class="ico">☰</span>Menu</button></nav></main><script>
 (()=>{'use strict';const $=id=>document.getElementById(id),STORE='meu_repertorio_v1';let songs=[],current=null,editing=null,shift=0,playing=false,lastFrame=0,raf=0,fontSize=19;const NOTES=['C','C#','D','D#','E','F','F#','G','G#','A','A#','B'],FLAT=['C','Db','D','Eb','E','F','Gb','G','Ab','A','Bb','B'];
 const example={id:'exemplo',title:'Minha Viola (exemplo)',artist:'Exemplo para aprender o aplicativo',content:'[E]Minha viola [A]canta\n[B7]Uma canção [E]bonita\n\n[E]Pelas estradas [A]da vida\n[B7]A música me [E]visita\n\n[Refrão]\n[A]Eu vou tocando [E]assim\n[B7]Com a viola perto de [E]mim'};
@@ -37,7 +37,7 @@ gf.value=genres.includes(oldGenre)?oldGenre:'';
 const found=ordered().filter(s=>(s.title+' '+s.artist+' '+(s.genre||'')).toLocaleLowerCase('pt-BR').includes(q)&&(!gf.value||(s.genre||'').trim()===gf.value));
 const grouped=$('sort').value==='genre'&&$('filter').value!=='set';
 let lastGenre=null;
-$('songList').innerHTML=found.length?found.map(s=>{const genre=(s.genre||'').trim()||'Sem gênero';const heading=grouped&&genre!==lastGenre?'<div class="genre-heading">'+esc(genre)+'</div>':'';lastGenre=genre;return heading+`<div class="songrow"><button data-id="${esc(s.id)}">${esc(s.title)}<div class="muted">${esc(s.artist||'Sem artista')}</div><span class="v44-genre">${esc(s.genre||'Sem gênero')}</span><div class="muted" style="display:none" </div></button><button class="fav" data-act="fav" data-song="${esc(s.id)}" aria-label="Favoritar">${s.favorite?'★':'☆'}</button><button data-act="set" data-song="${esc(s.id)}" aria-label="Incluir ou remover do repertório">${Number.isFinite(s.order)?'✓':'＋'}</button>${$('filter').value==='set'?`<button data-act="up" data-song="${esc(s.id)}">↑</button><button data-act="down" data-song="${esc(s.id)}">↓</button>`:''}</div>`}).join(''):'<p class="muted">Nenhuma música encontrada.</p>';document.querySelectorAll('[data-id]').forEach(b=>b.onclick=()=>openSong(b.dataset.id));document.querySelectorAll('[data-act]').forEach(b=>b.onclick=()=>{const s=songs.find(x=>x.id===b.dataset.song),act=b.dataset.act;if(act==='fav')s.favorite=!s.favorite;else if(act==='set'){if(Number.isFinite(s.order))delete s.order;else s.order=Math.max(0,...songs.map(x=>x.order||0))+1}else{const list=ordered(),i=list.indexOf(s),other=list[i+(act==='up'?-1:1)];if(other)[s.order,other.order]=[other.order,s.order]}persist();renderLibrary()})}
+$('songList').innerHTML=found.length?found.map(s=>{const genre=(s.genre||'').trim()||'Sem gênero';const heading=grouped&&genre!==lastGenre?'<div class="genre-heading">'+esc(genre)+'</div>':'';lastGenre=genre;return heading+`<div class="songrow"><button data-id="${esc(s.id)}">${esc(s.title)}<div class="muted">${esc(s.artist||'Sem artista')}</div><span class="v44-genre">${esc(s.genre||'Sem gênero')}</span></button><button class="fav" data-act="fav" data-song="${esc(s.id)}" aria-label="Favoritar">${s.favorite?'★':'☆'}</button><button data-act="set" data-song="${esc(s.id)}" aria-label="Incluir ou remover do repertório">${Number.isFinite(s.order)?'✓':'＋'}</button>${$('filter').value==='set'?`<button data-act="up" data-song="${esc(s.id)}">↑</button><button data-act="down" data-song="${esc(s.id)}">↓</button>`:''}</div>`}).join(''):'<p class="muted">Nenhuma música encontrada.</p>';document.querySelectorAll('[data-id]').forEach(b=>b.onclick=()=>openSong(b.dataset.id));document.querySelectorAll('[data-act]').forEach(b=>b.onclick=()=>{const s=songs.find(x=>x.id===b.dataset.song),act=b.dataset.act;if(act==='fav')s.favorite=!s.favorite;else if(act==='set'){if(Number.isFinite(s.order))delete s.order;else s.order=Math.max(0,...songs.map(x=>x.order||0))+1}else{const list=ordered(),i=list.indexOf(s),other=list[i+(act==='up'?-1:1)];if(other)[s.order,other.order]=[other.order,s.order]}persist();renderLibrary()})}
 function editor(id){editing=id;const s=songs.find(s=>s.id===id);$('editorTitle').textContent=s?'Editar música':'Nova música';$('title').value=s?.title||'';$('artist').value=s?.artist||'';$('content').value=s?.content||'';$('genre').value=s?.genre||'';$('originalKey').value=s?.originalKey||'';show('editor')}
 function openSong(id){const s=songs.find(s=>s.id===id);if(!s)return;current=id;shift=s.shift||0;fontSize=s.fontSize||19;$('speed').value=s.speed||3;$('speedLabel').textContent=$('speed').value;renderSong();show('viewer')}
 function noteIndex(n){const m={'Db':1,'Eb':3,'Gb':6,'Ab':8,'Bb':10,'Cb':11,'Fb':4,'E#':5,'B#':0};return Object.hasOwn(m,n)?m[n]:NOTES.indexOf(n)}
@@ -160,7 +160,7 @@ panel.insertBefore(main,$('voiceStatus'));
 const vStart=$('v37Start'),vSlider=$('v37Slider'),vSpeed=$('v37Speed'),vMic=$('v37Mic');
 vSlider.value=$('speed').value;
 vSlider.oninput=()=>{$('speed').value=vSlider.value;$('speed').dispatchEvent(new Event('input',{bubbles:true}));$('speedLabel').textContent=vSlider.value;$('v37SpeedValue').textContent=vSlider.value};
-function syncCompact(){const listening=active,automatic=$('voiceAuto').classList.contains('selected');vSpeed.hidden=!automatic;vMic.hidden=automatic;vMic.textContent=listening?'● Ouvindo seu canto':'Microfone parado';const running=automatic?$('playBtn').textContent.includes('Pausar'):listening;vStart.textContent=running?'Ⅱ Pausar':'▶ Iniciar';}
+function syncCompact(){const listening=active,automatic=$('voiceAuto').classList.contains('selected');controls.classList.toggle('v45-voice-mode',!automatic);vSpeed.hidden=!automatic;vMic.hidden=automatic;vMic.textContent=listening?'● Ouvindo seu canto':'Microfone parado';const running=automatic?$('playBtn').textContent.includes('Pausar'):listening;vStart.textContent=running?'Ⅱ Pausar':'▶ Iniciar';}
 vStart.onclick=()=>{if($('voiceListen').classList.contains('selected')){if(active)stopVoice();else startVoice()}else{$('playBtn').click()}syncCompact()};
 $('voiceAuto').addEventListener('click',()=>{syncCompact()});
 $('voiceListen').addEventListener('click',()=>{syncCompact()});
@@ -224,7 +224,7 @@ function choose(heard){if(!active)return;const h=words(heard);if(!h.length)retur
  nodes.forEach((node,i)=>{node.classList.toggle('current',best.indices.includes(i));node.classList.toggle('next',!!next&&next.indices.includes(i))});
  const selected=nodes[best.start];if(selected){const top=selected.getBoundingClientRect().top+window.scrollY;
  const controlsHeight=Math.min(window.innerHeight*.44,document.querySelector('#viewer .controls')?.getBoundingClientRect().height||0);
- window.scrollTo({top:Math.max(0,top-controlsHeight-24),behavior:'smooth'})}
+ window.scrollTo({top:Math.max(0,top-(document.body.classList.contains('presentation')?window.innerHeight*.42:Math.max(controlsHeight+24,window.innerHeight*.40))),behavior:'smooth'})}
  status('Acompanhando verso '+(groups.indexOf(best)+1)+' de '+groups.length+'. Só avança.');
 }
 function startVoice(recover=false){const API=window.SpeechRecognition||window.webkitSpeechRecognition;if(!API){status('Reconhecimento de voz indisponível neste navegador. Use a rolagem automática.',true);return}
@@ -244,7 +244,7 @@ status('Microfone interrompido. Tentando retomar ('+recoveryAttempts+'/3)...',tr
 recoveryTimer=setTimeout(()=>{recoveryTimer=null;if(active&&!document.hidden&&generation===recognitionGeneration)startVoice(true)},wait)};
 r.start();status(recover?'Microfone retomado. Continuando do verso atual.':'Ouvindo seu canto. A letra só avança ao reconhecer palavras dos próximos versos.');}
 catch(e){if(recover){stopVoice('Não foi possível retomar o microfone. Toque em Por voz para tentar novamente.')}else stopVoice('Não foi possível iniciar o microfone: '+e.message)}}
-window.mrVoice={on:()=>active,start:()=>{if(!active)startVoice()},stop:()=>{if(active)stopVoice()},restart:()=>{if(active)stopVoice();startVoice()}};
+window.mrVoice={on:()=>active,start:()=>{if(!active)startVoice()},stop:()=>{if(active)stopVoice()},restart:()=>{stopVoice('Preparando nova música...');startVoice()}};
 $('voiceListen').onclick=()=>active?stopVoice():startVoice();$('voiceStop').onclick=()=>stopVoice();$('voiceAuto').onclick=()=>{stopVoice('Modo automático selecionado. Toque em ▶ Rolar para iniciar a rolagem por velocidade.')};
 $('playBtn').addEventListener('click',()=>{if(active)stopVoice('Modo automático selecionado.')});
 for(const id of ['backBtn','homeBtn','nextBtn','editBtn'])$(id)?.addEventListener('click',()=>{if(active)stopVoice()});
@@ -485,27 +485,53 @@ body.presentation #v42-float{display:flex!important}
 <script id="v42-fullscreen-script">
 (()=>{'use strict';
 const $=id=>document.getElementById(id);
+function sync(){
+ const v=window.mrVoice,on=!!v?.on();
+ $('v44-mic').textContent=on?'🎤 Voz ativa':'🎤 Ligar voz';
+ $('v44-mic').classList.toggle('on',on);
+}
 function change(dir){
- const old=$('viewTitle').textContent,was=!!window.mrVoice?.on();
+ const oldId=$('viewTitle').textContent, wasVoice=!!window.mrVoice?.on();
  if(dir==='next')$('nextBtn').click();
- else {try{const list=ordered(),i=list.findIndex(s=>s.id===current);if(i<1){alert('Primeira música.');return}openSong(list[i-1].id)}catch(e){alert('Não foi possível voltar.');return}}
- if($('viewTitle').textContent!==old){
-  if(was)setTimeout(()=>window.mrVoice?.restart(),150);
-  requestAnimationFrame(()=>{document.body.classList.add('presentation');window.scrollTo(0,0)});
+ else{
+  // Prefer the same sorted/filtered sequence used by the Next button.
+  try{const list=ordered(),idx=list.findIndex(song=>song.id===current);
+   if(idx<1){alert('Esta é a primeira música da sequência.');return}
+   openSong(list[idx-1].id);
+  }catch(e){alert('Não foi possível voltar à música anterior.');return}
  }
+ if($('viewTitle').textContent===oldId)return;
+ // Restore fullscreen after openSong() hides the normal view. Do not re-request browser fullscreen.
+ document.body.classList.add('presentation');window.scrollTo(0,0);
+ if(wasVoice){
+   // SpeechRecognition can be stopped by a song change; rebuild lyrics and try to restart.
+   window.mrVoice?.restart();
+ }
+ sync();
 }
 $('v42-next').onclick=()=>change('next');
 $('v42-prev').onclick=()=>change('prev');
 $('v42-exit').onclick=()=>$('presentBtn').click();
-$('v44-mic').onclick=()=>{const v=window.mrVoice;if(v){v.on()?v.stop():v.start();sync()}};
-function sync(){
- $('v44-title').textContent=$('viewTitle').textContent;
- $('v44-artist').textContent=$('viewArtist').textContent;
- const on=!!window.mrVoice?.on();
- $('v44-mic').textContent=on?'🎤 Voz ativa':'🎤 Ligar voz';
- $('v44-mic').classList.toggle('on',on);
-}
-new MutationObserver(sync).observe($('viewer'),{subtree:true,childList:true,characterData:true});
+$('v44-mic').onclick=()=>{const v=window.mrVoice;if(!v)return;v.on()?v.stop():v.start();sync()};
+// Keep the title within the reader flow, never as a fixed overlay.
+$('v44-heading').remove();
+const viewer=$('viewer'),reader=viewer.querySelector('.reader');
+let startDist=0,startSize=0,scaling=false;
+function dist(t){return Math.hypot(t[0].clientX-t[1].clientX,t[0].clientY-t[1].clientY)}
+reader.addEventListener('touchstart',e=>{
+ if(!document.body.classList.contains('presentation')||e.touches.length!==2)return;
+ startDist=dist(e.touches);startSize=parseFloat(getComputedStyle($('lyrics')).fontSize)||19;scaling=true;
+},{passive:true});
+reader.addEventListener('touchmove',e=>{
+ if(!scaling||e.touches.length!==2||!document.body.classList.contains('presentation'))return;
+ e.preventDefault();
+ const size=Math.max(13,Math.min(46,startSize*dist(e.touches)/Math.max(1,startDist)));
+ $('lyrics').style.fontSize=size.toFixed(1)+'px';
+},{passive:false});
+reader.addEventListener('touchend',e=>{if(e.touches.length<2)scaling=false},{passive:true});
+reader.addEventListener('touchcancel',()=>scaling=false,{passive:true});
+// Update only on voice status changes; do not observe the entire reader while changing it.
+new MutationObserver(sync).observe($('voiceStatus'),{childList:true,characterData:true,subtree:true});
 sync();
 })();
 </script>
@@ -546,4 +572,31 @@ body.presentation #viewer .reader{padding-top:85px!important}
 #library .songrow{padding:9px!important;margin-block:6px!important;gap:7px!important}
 #library .panel{padding:14px!important}
 .v44-genre{display:inline-block;margin-top:4px;padding:2px 7px;border:1px solid #754ba7;border-radius:999px;background:#291b40;color:#d9bbfa;font-size:11px}
+</style><style id="v45-final-polish">
+/* Voice mode: never display speed slider and microphone status together. */
+#viewer .controls.v39-ready.v45-voice-mode .v37-speed,
+#viewer .controls.v39-ready.v45-voice-mode #v37Speed,
+#viewer .controls.v39-ready.v45-voice-mode #v37Slider{display:none!important}
+#viewer .controls.v39-ready.v45-voice-mode #v37Mic{display:inline-flex!important;position:static!important;align-items:center;white-space:normal;min-width:0;flex:1;color:#d4b4f5;font-size:12px;line-height:1.3}
+#viewer .controls.v39-ready:not(.v45-voice-mode) #v37Mic{display:none!important}
+#viewer .controls.v39-ready .v39-run .v37-main{min-width:0!important;flex:1!important;flex-wrap:nowrap!important}
+#viewer .controls.v39-ready .v39-run #v37Start{flex-shrink:0}
+#viewer .controls.v39-ready .v39-run #topBtn{flex-shrink:0}
+/* In fullscreen, the song title and artist scroll naturally with the lyrics. */
+body.presentation #viewer .reader-title{display:block!important;position:static!important;margin:0 0 25px!important;text-align:center!important;padding:8px 4px!important}
+body.presentation #viewer .reader-title .muted{display:block!important;color:#bba7d4!important}
+body.presentation #viewer .reader{padding-top:32px!important;padding-bottom:55vh!important}
+#v44-heading{display:none!important}
+/* Pinch-to-resize only when two fingers are touching the reader; one finger scrolls normally. */
+body.presentation #viewer .reader{touch-action:pan-y}
+/* Preserve a safety buffer beneath the current line. */
+body.presentation #viewer .lyrics{padding-bottom:25vh!important;line-height:1.75!important}
+/* Ensaio: violet button, highlight only lyrics, never chord-only rows. */
+#v3rehearsal #rehearsalToggle{background:linear-gradient(120deg,#321950,#4b2774 60%,#593389)!important;border:1px solid #9c69d1!important;color:#fff!important;box-shadow:inset 0 1px #ffffff26,0 0 10px #753b9b35!important}
+#v3rehearsal #rlyrics .rline.chordonly,#v3rehearsal #rlyrics .rline.chordonly.sel{background:transparent!important;border:0!important;box-shadow:none!important;color:#c4a1ee!important}
+#v3rehearsal #rlyrics .rline.sel:not(.chordonly){background:#271b39!important;border-left:3px solid #ac78df!important;color:#ffe0a0!important}
+/* Compact library while retaining genre pills and all actions. */
+#library .songrow{padding:8px!important;margin:5px 0!important;gap:7px!important}
+#library .v44-genre{font-size:11px!important;margin-top:4px!important}
+#library .panel{padding:12px!important}
 </style></body></html>
