@@ -22,7 +22,7 @@
 <div class="panel r38-history" id="historyPanel" hidden><div class="line-actions"><strong>Gravações e referências</strong><button id="refreshRecordings" type="button">Atualizar</button></div><p class="r-status">Áudios ficam neste navegador. Exporte gravações importantes para não perdê-las.</p><div id="recordingsList" class="recordings-list"><span class="r-status">Carregando histórico...</span></div><div class="info-banner">A avaliação automática por IA ainda não está disponível. As avaliações e referências atuais são manuais.</div></div>
 </section>
 <section id="v3tuner" class="rehearse-section"><div class="panel"><h2 class="rehearse-title">Afinador cromático</h2><div class="rehearse-sub">Usa o microfone do celular · voz, viola ou violão</div><div class="tuner-note" id="tunerNote">—</div><div class="tuner-detune" id="tunerCents">Aguardando microfone</div><div class="meter"><div class="needle" id="tunerNeedle"></div></div><button id="tunerToggle" class="primary" style="width:100%">🎤 Iniciar afinador</button><p class="r-status" id="tunerState">Disponível com permissão de microfone em uma página HTTPS.</p><div class="info-banner">Afinador cromático para voz e instrumentos. Sem avaliação durante o modo Tocar.</div></div></section>
-<section id="v3menu" class="rehearse-section"><div class="hidden"><button id="exportBtn">Exportar backup</button><input type="file" id="importFile" accept="application/json,.json"></div><div class="panel"><h2 class="rehearse-title">Meu Repertório</h2><div class="menurow"><span>Músicas e cifras</span><button id="menuLibrary">Abrir</button></div><div class="menurow"><span>Exportar backup</span><button id="menuBackup">Exportar</button></div><div class="menurow"><span>Importar backup</span><button id="menuImport">Importar</button></div><div class="menurow"><span>Versão</span><span class="r-status">4.18 · Neon violeta</span></div><div class="menurow"><span>IA Musical</span><span class="r-status">Integração futura</span></div></div></section>
+<section id="v3menu" class="rehearse-section"><div class="hidden"><button id="exportBtn">Exportar backup</button><input type="file" id="importFile" accept="application/json,.json"></div><div class="panel"><h2 class="rehearse-title">Meu Repertório</h2><div class="menurow"><span>Músicas e cifras</span><button id="menuLibrary">Abrir</button></div><div class="menurow"><span>Exportar backup</span><button id="menuBackup">Exportar</button></div><div class="menurow"><span>Importar backup</span><button id="menuImport">Importar</button></div><div class="menurow"><span>Versão</span><span class="r-status">4.19 · Neon violeta</span></div><div class="menurow"><span>IA Musical</span><span class="r-status">Integração futura</span></div></div></section>
 <nav class="navigation" aria-label="Navegação principal"><button class="navitem active" data-tab="library"><span class="ico">♫</span>Músicas</button><button class="navitem" data-tab="v3rehearsal"><span class="ico">🎙</span>Ensaio</button><button class="navitem" data-tab="v3tuner"><span class="ico">♬</span>Afinador</button><button class="navitem" data-tab="v3menu"><span class="ico">☰</span>Menu</button></nav></main><script>
 (()=>{'use strict';const $=id=>document.getElementById(id),STORE='meu_repertorio_v1';let songs=[],current=null,editing=null,shift=0,playing=false,lastFrame=0,raf=0,fontSize=19;const NOTES=['C','C#','D','D#','E','F','F#','G','G#','A','A#','B'],FLAT=['C','Db','D','Eb','E','F','Gb','G','Ab','A','Bb','B'];
 const example={id:'exemplo',title:'Minha Viola (exemplo)',artist:'Exemplo para aprender o aplicativo',content:'[E]Minha viola [A]canta\n[B7]Uma canção [E]bonita\n\n[E]Pelas estradas [A]da vida\n[B7]A música me [E]visita\n\n[Refrão]\n[A]Eu vou tocando [E]assim\n[B7]Com a viola perto de [E]mim'};
@@ -704,8 +704,8 @@ const meaningful=w=>w.length>=3&&!stopWords.has(w);
 function similar(a,b){if(a===b)return 1;if(a.length<5||b.length<5||Math.abs(a.length-b.length)>1)return 0;let edits=0,i=0,j=0;while(i<a.length&&j<b.length){if(a[i]===b[j]){i++;j++;continue}if(++edits>1)return 0;if(a.length>b.length)i++;else if(b.length>a.length)j++;else{i++;j++}}return edits+(a.length-i)+(b.length-j)<=1?.77:0}
 function scoreGroup(target,spoken){const useful=target.filter(meaningful),heard=spoken.filter(meaningful);if(!useful.length||!heard.length)return {score:0,hits:0};const used=new Set();let hits=0,weight=0;for(const w of useful){let best=0,idx=-1;heard.forEach((h,i)=>{if(used.has(i))return;const v=similar(w,h);if(v>best){best=v;idx=i}});if(best>=.75){used.add(idx);hits++;weight+=best}}return {score:weight/Math.max(1,Math.min(useful.length,heard.length)),hits}}
 function clear(){reader.querySelectorAll('.rline').forEach(n=>n.classList.remove('r410-current','r410-next'))}
-function build(){groups=[];position=-1;candidate=-1;buffer='';lastFinal='';lastAdvance=0;songId=song.value;const nodes=[...reader.querySelectorAll('.rline')];for(let i=0;i<nodes.length;i++){const node=nodes[i],raw=node.textContent||'';if(node.classList.contains('chordonly')||!raw.trim())continue;const ws=words(raw.replace(/\b[A-G](?:#|b)?(?:m|7|maj|sus|dim|add|\d)*\b/g,' '));if(!ws.length)continue;const previous=groups[groups.length-1];if(ws.length<=2&&previous&&previous.words.length>=4&&!/[.!?:;]\s*$/.test(previous.raw)){previous.indices.push(i);previous.words.push(...ws);previous.raw+=' '+raw}else groups.push({start:i,indices:[i],words:ws,raw})}clear()}
-function mark(g){clear();const nodes=reader.querySelectorAll('.rline');g.indices.forEach(i=>nodes[i]?.classList.add('r410-current'));const next=groups[position+1];next?.indices.forEach(i=>nodes[i]?.classList.add('r410-next'));const node=nodes[g.start];if(node){const top=node.getBoundingClientRect().top+window.scrollY;const anchor=window.innerHeight*.20;window.scrollTo({top:Math.max(0,top-anchor),behavior:'smooth'})} $('rlineStatus').textContent='Verso '+(position+1)+' de '+groups.length+' · acompanhamento por voz'}
+function build(){reader.querySelectorAll('.rline.sel').forEach(n=>n.classList.remove('sel'));groups=[];position=-1;candidate=-1;buffer='';lastFinal='';lastAdvance=0;songId=song.value;const nodes=[...reader.querySelectorAll('.rline')];for(let i=0;i<nodes.length;i++){const node=nodes[i],raw=node.textContent||'';if(node.classList.contains('chordonly')||!raw.trim())continue;const ws=words(raw.replace(/\b[A-G](?:#|b)?(?:m|7|maj|sus|dim|add|\d)*\b/g,' '));if(!ws.length)continue;const previous=groups[groups.length-1];if(ws.length<=2&&previous&&previous.words.length>=4&&!/[.!?:;]\s*$/.test(previous.raw)){previous.indices.push(i);previous.words.push(...ws);previous.raw+=' '+raw}else groups.push({start:i,indices:[i],words:ws,raw})}clear()}
+function mark(g){clear();reader.querySelectorAll('.rline.sel').forEach(n=>n.classList.remove('sel'));const nodes=reader.querySelectorAll('.rline');g.indices.forEach(i=>nodes[i]?.classList.add('r410-current'));const next=groups[position+1];next?.indices.forEach(i=>nodes[i]?.classList.add('r410-next'));const node=nodes[g.start];if(node){const top=node.getBoundingClientRect().top+window.scrollY;const anchor=window.innerHeight*.20;window.scrollTo({top:Math.max(0,top-anchor),behavior:'smooth'})} $('rlineStatus').textContent='Verso '+(position+1)+' de '+groups.length+' · acompanhamento por voz'}
 function choose(heard,finalResult){if(!enabled)return;const now=Date.now(),phrase=normalize(heard);if(!phrase)return;if(now-bufferAt>4800)buffer='';bufferAt=now;if(finalResult&&phrase!==lastFinal){buffer=(buffer+' '+phrase).trim().split(' ').slice(-18).join(' ');lastFinal=phrase}const heardWords=words(phrase).slice(-24),contextWords=words(buffer).slice(-24);if(!heardWords.length||now-lastAdvance<350)return;let best=null;const from=Math.max(0,position+1);let to=from;
  const nodes=[...reader.querySelectorAll('.rline')];
  const stanzaOf=(idx)=>{let n=0,blank=false;for(let k=0;k<=idx;k++){if(!nodes[k]?.textContent.trim()){if(!blank)n++;blank=true}else blank=false}return n};
@@ -729,7 +729,7 @@ reader.addEventListener('click',e=>{
 },true);
 btn.onclick=()=>{if(enabled)stop();else{window.mrVoice?.stop();begin()}};
 song.addEventListener('change',()=>{if(enabled){stop('Música alterada. Toque para ativar a voz novamente.')}else clear()});
-start.addEventListener('click',()=>{if(start.textContent.includes('Iniciar ensaio'))stop('Ensaio encerrado.')});
+
 $('recordToggle')?.addEventListener('click',()=>{if(enabled)stop('Voz pausada durante a gravação de áudio.')});
 document.querySelectorAll('[data-tab]').forEach(b=>b.addEventListener('click',()=>{if(enabled)stop('Acompanhamento pausado ao mudar de área.')}));
 document.addEventListener('visibilitychange',()=>{if(document.hidden&&enabled)stop('Microfone pausado ao sair da tela.')});
@@ -832,19 +832,6 @@ header button:hover{box-shadow:0 0 12px #b35aff77,0 0 25px #a23bfa50!important}
  const $=id=>document.getElementById(id);
  const section=$('v3rehearsal'),reader=$('rlyrics'),history=$('historyPanel'),button=$('r38HistoryBtn');
  if(!section||!reader)return;
- // History: use a single reliable click handler, even if earlier layout scripts failed.
- if(history&&button){
-   button.addEventListener('click',e=>{
-     e.preventDefault();e.stopImmediatePropagation();
-     const opening=history.hidden;
-     history.hidden=!opening;
-     button.setAttribute('aria-expanded',String(opening));
-     if(opening){
-       try{$('refreshRecordings')?.click()}catch(err){console.warn('Histórico:',err)}
-       history.scrollIntoView({behavior:'smooth',block:'nearest'});
-     }
-   },true);
- }
  // Correct visual selection only; leave the original line click and voice scroll untouched.
  let busy=false;
  function tidy(){
@@ -927,4 +914,18 @@ document.querySelectorAll('.navigation [data-tab]').forEach(btn=>btn.addEventLis
  update();
 })();
 </script>
-</body></html>
+<style id="v419-ensaio-fix">
+#v3rehearsal #rehearsalToggle,#v3rehearsal #rehearsalState{display:none!important}
+#v3rehearsal .r38-primary{display:grid!important;grid-template-columns:1fr!important;gap:8px!important}
+#v3rehearsal #recordToggle,#v3rehearsal #r410Voice{width:100%!important;min-height:46px!important;border-radius:14px!important;font-size:14px!important}
+#v3rehearsal #recordToggle{background:linear-gradient(125deg,#342036,#4a253e)!important;border-color:#92506e!important;box-shadow:0 0 9px #bc537622!important}
+#v3rehearsal #r410Voice{background:linear-gradient(125deg,#35214e,#57307a)!important;border-color:#9c70cb!important;box-shadow:0 0 10px #8b4bd82b!important}
+#v3rehearsal .r38-folds{display:grid!important;grid-template-columns:1fr 1fr!important;gap:8px!important}
+#v3rehearsal #r38HistoryBtn,#v3rehearsal #r38MetroBtn{min-width:0!important;font-size:12px!important;white-space:normal!important}
+#v3rehearsal #rlyrics .rline.chordonly{color:#c49aff!important;background:transparent!important;border:0!important;box-shadow:none!important}
+#v3rehearsal #rlyrics .rline.r410-current:not(.chordonly){background:#38234f!important;border-left:3px solid #b47bf0!important;color:#ffda64!important;box-shadow:inset 0 0 10px #a75ae21b!important;font-weight:700!important}
+#v3rehearsal #rlyrics .rline.r410-next:not(.chordonly):not(.r410-current){background:transparent!important;border-left-color:transparent!important;color:#f4f0fc!important;font-weight:400!important}
+#v3rehearsal #rlyrics .rline.sel:not(.chordonly):not(.r410-current){background:#38234f!important;border-left:3px solid #b47bf0!important;color:#ffda64!important}
+#v416HistoryPage{position:relative;z-index:3}
+#v416HistoryPage #historyPanel{display:block!important}
+</style></body></html>
