@@ -22,7 +22,7 @@
 <div class="panel r38-history" id="historyPanel" hidden><div class="line-actions"><strong>Gravações e referências</strong><button id="refreshRecordings" type="button">Atualizar</button></div><p class="r-status">Áudios ficam neste navegador. Exporte gravações importantes para não perdê-las.</p><div id="recordingsList" class="recordings-list"><span class="r-status">Carregando histórico...</span></div><div class="info-banner">A avaliação automática por IA ainda não está disponível. As avaliações e referências atuais são manuais.</div></div>
 </section>
 <section id="v3tuner" class="rehearse-section"><div class="panel"><h2 class="rehearse-title">Afinador cromático</h2><div class="rehearse-sub">Usa o microfone do celular · voz, viola ou violão</div><div class="tuner-note" id="tunerNote">—</div><div class="tuner-detune" id="tunerCents">Aguardando microfone</div><div class="meter"><div class="needle" id="tunerNeedle"></div></div><button id="tunerToggle" class="primary" style="width:100%">🎤 Iniciar afinador</button><p class="r-status" id="tunerState">Disponível com permissão de microfone em uma página HTTPS.</p><div class="info-banner">Afinador cromático para voz e instrumentos. Sem avaliação durante o modo Tocar.</div></div></section>
-<section id="v3menu" class="rehearse-section"><div class="hidden"><button id="exportBtn">Exportar backup</button><input type="file" id="importFile" accept="application/json,.json"></div><div class="panel"><h2 class="rehearse-title">Meu Repertório</h2><div class="menurow"><span>Músicas e cifras</span><button id="menuLibrary">Abrir</button></div><div class="menurow"><span>Exportar backup</span><button id="menuBackup">Exportar</button></div><div class="menurow"><span>Importar backup</span><button id="menuImport">Importar</button></div><div class="menurow"><span>Versão</span><span class="r-status">4.5 · Violeta noturno</span></div><div class="menurow"><span>IA Musical</span><span class="r-status">Integração futura</span></div></div></section>
+<section id="v3menu" class="rehearse-section"><div class="hidden"><button id="exportBtn">Exportar backup</button><input type="file" id="importFile" accept="application/json,.json"></div><div class="panel"><h2 class="rehearse-title">Meu Repertório</h2><div class="menurow"><span>Músicas e cifras</span><button id="menuLibrary">Abrir</button></div><div class="menurow"><span>Exportar backup</span><button id="menuBackup">Exportar</button></div><div class="menurow"><span>Importar backup</span><button id="menuImport">Importar</button></div><div class="menurow"><span>Versão</span><span class="r-status">4.6 · Violeta noturno</span></div><div class="menurow"><span>IA Musical</span><span class="r-status">Integração futura</span></div></div></section>
 <nav class="navigation" aria-label="Navegação principal"><button class="navitem active" data-tab="library"><span class="ico">♫</span>Músicas</button><button class="navitem" data-tab="v3rehearsal"><span class="ico">🎙</span>Ensaio</button><button class="navitem" data-tab="v3tuner"><span class="ico">♬</span>Afinador</button><button class="navitem" data-tab="v3menu"><span class="ico">☰</span>Menu</button></nav></main><script>
 (()=>{'use strict';const $=id=>document.getElementById(id),STORE='meu_repertorio_v1';let songs=[],current=null,editing=null,shift=0,playing=false,lastFrame=0,raf=0,fontSize=19;const NOTES=['C','C#','D','D#','E','F','F#','G','G#','A','A#','B'],FLAT=['C','Db','D','Eb','E','F','Gb','G','Ab','A','Bb','B'];
 const example={id:'exemplo',title:'Minha Viola (exemplo)',artist:'Exemplo para aprender o aplicativo',content:'[E]Minha viola [A]canta\n[B7]Uma canção [E]bonita\n\n[E]Pelas estradas [A]da vida\n[B7]A música me [E]visita\n\n[Refrão]\n[A]Eu vou tocando [E]assim\n[B7]Com a viola perto de [E]mim'};
@@ -63,6 +63,7 @@ $('homeBtn').onclick=()=>show('library');$('backBtn').onclick=()=>show('library'
 
 function savePrefs(){const s=songs.find(x=>x.id===current);if(s){Object.assign(s,{shift,fontSize,speed:Number($('speed').value)});persist()}}
 for(const id of ['upBtn','downBtn','resetBtn','smallerBtn','largerBtn']){const old=$(id).onclick;$(id).onclick=()=>{old();savePrefs()}}$('speed').addEventListener('change',savePrefs);$('filter').onchange=renderLibrary;$('sort').onchange=renderLibrary;$('nextBtn').onclick=()=>{const list=ordered(),i=list.findIndex(s=>s.id===current);if(i>=0&&i+1<list.length)openSong(list[i+1].id);else alert('Fim da sequência. Selecione o repertório na biblioteca para tocar na ordem escolhida.')};
+window.mrSongNav={id:()=>current,move:(delta)=>{const list=ordered(),i=list.findIndex(song=>song.id===current),j=i+delta;if(i<0||j<0||j>=list.length)return false;openSong(list[j].id);return true}};
 let lock=null,wanted=false;async function wake(){if(!wanted||document.hidden)return;try{if(!navigator.wakeLock)throw Error();lock=await navigator.wakeLock.request('screen');$('wakeBtn').textContent='Tela ligada ✓';lock.addEventListener('release',()=>{$('wakeBtn').textContent='Tela ligada'})}catch{$('wakeBtn').textContent='Tela ligada';wanted=false;alert('Recurso indisponível neste navegador. Use a versão HTTPS ou ajuste o tempo de tela nas configurações do celular.')}}$('wakeBtn').onclick=async()=>{wanted=!wanted;if(wanted)await wake();else if(lock)await lock.release()};document.addEventListener('visibilitychange',()=>{if(!document.hidden&&wanted)wake()});const oldShow=show;show=function(which){if(which!=='viewer'){wanted=false;if(lock)lock.release().catch(()=>{})}oldShow(which)}; $('presentBtn').onclick=async()=>{const on=document.body.classList.toggle('presentation');try{if(on&&document.documentElement.requestFullscreen)await document.documentElement.requestFullscreen();else if(!on&&document.fullscreenElement)await document.exitFullscreen()}catch{}};document.addEventListener('fullscreenchange',()=>{if(!document.fullscreenElement)document.body.classList.remove('presentation')});
 })();</script><script id="v3features">
 (()=>{'use strict';const el=id=>document.getElementById(id),store='meu_repertorio_v1';let tab='library',tempo=90,metOn=false,beatAt=0,metTimer=null,metCtx=null,taps=[],tunerStream=null,tunerCtx=null,tunerSrc=null,tunerAnalyser=null,tunerRaf=0,tunerBuf=null,recorder=null,recStream=null,recChunks=[],recStart=0,ensStart=0;
@@ -204,19 +205,19 @@ function buildLines(){
 }
 function refreshLines(){if(!$('lyrics').querySelector('.voice-lyric-line'))buildLines()}
 function choose(heard){if(!active)return;const h=words(heard);if(!h.length)return;
- const now=Date.now();if(now-lastAdvance<950)return;
+ const now=Date.now();if(now-lastAdvance<1400)return;
  const groups=[];for(let i=0;i<lyricLines.length;i++){
   const l=lyricLines[i];let g=groups.find(x=>x.id===l.group);
   if(!g){g={id:l.group,start:i,indices:[],words:[]};groups.push(g)}
   g.indices.push(i);g.words.push(...l.words);
  }
  const startGroup=groups.findIndex(g=>g.indices.includes(current));
- const candidates=groups.slice(Math.max(0,startGroup+1),Math.max(0,startGroup+1)+7);
+ const candidates=groups.slice(Math.max(0,startGroup+1),Math.max(0,startGroup+1)+2);
  let best=null,score=0;
  for(const g of candidates){const unique=[...new Set(g.words.filter(w=>w.length>2))];if(unique.length<2)continue;
-  const hits=unique.filter(w=>h.includes(w)).length;const strength=hits>=2?hits/unique.length:0;
+  const hits=unique.filter(w=>h.includes(w)).length;const strength=hits>=Math.min(3,unique.length)?hits/unique.length:0;
   if(strength>score){score=strength;best=g}}
- if(!best||score<.55)return;
+ if(!best||score<.68)return;
  if(best.id===lastMatch&&now-lastMatchTime<800)return;
  lastMatch=best.id;lastMatchTime=now;current=best.start;lastAdvance=now;
  const next=groups.find(g=>g.start>best.start&&g.words.length>=2);
@@ -224,7 +225,7 @@ function choose(heard){if(!active)return;const h=words(heard);if(!h.length)retur
  nodes.forEach((node,i)=>{node.classList.toggle('current',best.indices.includes(i));node.classList.toggle('next',!!next&&next.indices.includes(i))});
  const selected=nodes[best.start];if(selected){const top=selected.getBoundingClientRect().top+window.scrollY;
  const controlsHeight=Math.min(window.innerHeight*.44,document.querySelector('#viewer .controls')?.getBoundingClientRect().height||0);
- window.scrollTo({top:Math.max(0,top-(document.body.classList.contains('presentation')?window.innerHeight*.42:Math.max(controlsHeight+24,window.innerHeight*.40))),behavior:'smooth'})}
+ window.scrollTo({top:Math.max(0,top-(document.body.classList.contains('presentation')?window.innerHeight*.34:Math.max(controlsHeight+24,window.innerHeight*.34))),behavior:'smooth'})}
  status('Acompanhando verso '+(groups.indexOf(best)+1)+' de '+groups.length+'. Só avança.');
 }
 function startVoice(recover=false){const API=window.SpeechRecognition||window.webkitSpeechRecognition;if(!API){status('Reconhecimento de voz indisponível neste navegador. Use a rolagem automática.',true);return}
@@ -233,7 +234,7 @@ try{const r=new API();const generation=++recognitionGeneration;r.lang='pt-BR';r.
 if(!recover){buildLines();const first=lyricLines.findIndex(x=>x.words.length>=2);if(first>=0)$('lyrics').querySelectorAll('.voice-lyric-line')[first]?.classList.add('next')}
 // Prevent two simultaneous scroll mechanisms.
 if($('playBtn').textContent.includes('Pausar'))$('playBtn').click();
-r.onresult=e=>{if(generation!==recognitionGeneration||!active)return;recoveryAttempts=0;for(let i=e.resultIndex;i<e.results.length;i++){const item=e.results[i];const txt=item[0]?.transcript||'';if(txt)choose(txt)}};
+r.onresult=e=>{if(generation!==recognitionGeneration||!active)return;recoveryAttempts=0;for(let i=e.resultIndex;i<e.results.length;i++){const item=e.results[i];if(!item.isFinal)continue;const txt=item[0]?.transcript||'';if(txt)choose(txt)}};
 r.onerror=e=>{if(!active||generation!==recognitionGeneration)return;const type=e.error||'erro';if(['not-allowed','service-not-allowed','audio-capture','network','language-not-supported'].includes(type))stopVoice('Não foi possível usar o reconhecimento ('+type+'). A rolagem automática continua disponível.');else status('Reconhecimento: '+type,true)};
 r.onend=()=>{if(!active||ignoreEnd||generation!==recognitionGeneration)return;
 recog=null;
@@ -491,22 +492,12 @@ function sync(){
  $('v44-mic').classList.toggle('on',on);
 }
 function change(dir){
- const oldId=$('viewTitle').textContent, wasVoice=!!window.mrVoice?.on();
- if(dir==='next')$('nextBtn').click();
- else{
-  // Prefer the same sorted/filtered sequence used by the Next button.
-  try{const list=ordered(),idx=list.findIndex(song=>song.id===current);
-   if(idx<1){alert('Esta é a primeira música da sequência.');return}
-   openSong(list[idx-1].id);
-  }catch(e){alert('Não foi possível voltar à música anterior.');return}
- }
- if($('viewTitle').textContent===oldId)return;
- // Restore fullscreen after openSong() hides the normal view. Do not re-request browser fullscreen.
+ const nav=window.mrSongNav;if(!nav)return;
+ const wasVoice=!!window.mrVoice?.on();
+ const moved=nav.move(dir==='next'?1:-1);
+ if(!moved){alert(dir==='next'?'Fim da sequência.':'Esta é a primeira música da sequência.');return}
  document.body.classList.add('presentation');window.scrollTo(0,0);
- if(wasVoice){
-   // SpeechRecognition can be stopped by a song change; rebuild lyrics and try to restart.
-   window.mrVoice?.restart();
- }
+ if(wasVoice)setTimeout(()=>window.mrVoice?.restart(),160);
  sync();
 }
 $('v42-next').onclick=()=>change('next');
