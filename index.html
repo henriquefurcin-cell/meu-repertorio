@@ -1045,4 +1045,46 @@ setTimeout(()=>{if(!voice?.classList.contains('on'))reader.querySelectorAll('.rl
 }
 #v3rehearsal #rlyrics .rline.chordonly{color:#c49aff!important;background:transparent!important}
 </style>
+
+<style id="v427-rehearsal-scroll-style">
+#v427ScrollPanel{display:flex;flex-direction:column;gap:7px;margin:7px 0 10px;padding:9px 10px;border:1px solid #685080;border-radius:12px;background:#1a1429;color:#eee}
+#v427ScrollPanel .v427Modes{display:flex;gap:6px;align-items:center;flex-wrap:wrap}
+#v427ScrollPanel button{flex:1;min-width:90px;min-height:34px;padding:5px 7px;border:1px solid #6c5884;border-radius:9px;background:#30243e;color:#f5efff;font-size:12px;font-weight:600}
+#v427ScrollPanel button.v427Active{background:#7143a0;border-color:#b38be0}
+#v427ScrollPanel label{display:flex;align-items:center;gap:9px;font-size:12px}
+#v427ScrollPanel input{flex:1;min-width:50px;accent-color:#ae7be6}
+#v427ScrollStatus{font-size:11px;color:#cfb8e6}
+</style>
+<script id="v427-rehearsal-scroll">
+(()=>{'use strict';
+const $=id=>document.getElementById(id),record=$('recordToggle'),voice=$('r410Voice'),reader=$('rlyrics');
+if(!record||!reader||!voice)return;
+const panel=document.createElement('div');panel.id='v427ScrollPanel';
+panel.innerHTML='<div class="v427Modes"><button type="button" id="v427Manual" class="v427Active">⏸ Parada / Manual</button><button type="button" id="v427Auto">▶ Automática</button></div><label>Velocidade <input id="v427Speed" type="range" min="1" max="5" step="1" value="3"><span id="v427SpeedLabel">3/5</span></label><div id="v427ScrollStatus" role="status">Letra parada. Toque no verso para escolher o trecho.</div>';
+const actions=record.closest('.r421-bottom-actions')||record.parentElement;
+actions.insertAdjacentElement('afterend',panel);
+const manual=$('v427Manual'),auto=$('v427Auto'),speed=$('v427Speed'),label=$('v427SpeedLabel'),info=$('v427ScrollStatus');
+let mode='manual',frame=0,last=0;
+const pxPerSecond=()=>[0,13,22,33,47,65][Number(speed.value)]||33;
+function stopLoop(){if(frame)cancelAnimationFrame(frame);frame=0;last=0}
+function loop(t){if(mode!=='auto')return;if(last){const dt=Math.min((t-last)/1000,.08);const bottom=Math.max(0,document.documentElement.scrollHeight-window.innerHeight);if(window.scrollY>=bottom-2){setMode('manual');info.textContent='Fim da letra. Rolagem parada.';return}window.scrollBy(0,pxPerSecond()*dt)}last=t;frame=requestAnimationFrame(loop)}
+function setMode(next){mode=next;stopLoop();manual.classList.toggle('v427Active',mode==='manual');auto.classList.toggle('v427Active',mode==='auto');manual.setAttribute('aria-pressed',String(mode==='manual'));auto.setAttribute('aria-pressed',String(mode==='auto'));info.textContent=mode==='auto'?'Rolagem contínua ativa · ajuste a velocidade conforme o canto.':'Letra parada. Toque no verso para estudar o trecho.';if(mode==='auto')frame=requestAnimationFrame(loop)}
+manual.onclick=()=>setMode('manual');auto.onclick=()=>{if(voice.classList.contains('on'))voice.click();setMode('auto')};speed.oninput=()=>label.textContent=speed.value+'/5';
+// A gravação não deve disputar o microfone com SpeechRecognition.
+// O listener de captura é executado antes do onclick original do gravador.
+record.addEventListener('click',()=>{
+ const starting=!record.textContent.includes('Parar gravação');
+ if(starting){if(voice.classList.contains('on'))voice.click();setMode('manual');info.textContent='Gravação: letra parada. Toque em Automática para rolar sem usar reconhecimento de voz.'}
+},true);
+// Não iniciar reconhecimento de voz enquanto o gravador está ativo.
+voice.addEventListener('click',e=>{
+ if(record.textContent.includes('Parar gravação')){e.preventDefault();e.stopImmediatePropagation();info.textContent='Durante a gravação, use Parada / Manual ou Automática.'}
+},true);
+// Se escolher acompanhamento por voz, pare a rolagem por velocidade.
+voice.addEventListener('click',()=>{if(voice.classList.contains('on'))setMode('manual')});
+$('rsong')?.addEventListener('change',()=>setMode('manual'));
+document.addEventListener('visibilitychange',()=>{if(document.hidden&&mode==='auto')setMode('manual')});
+window.addEventListener('pagehide',stopLoop);
+})();
+</script>
 </body></html>
