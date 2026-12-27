@@ -20,7 +20,7 @@ body.r38-expanded .rehearsal-v38 .r38-reader{min-height:85vh}
 #library .songrow .v44-genre{font-size:11px!important}
 #library .songrow .fav,#library .songrow button[data-act="set"]{min-width:42px!important;padding:9px!important}
 </style>
-</head><body><header><h1>♫ Meu Repertório <small style="font-size:11px;color:#aab8cb">4.30</small></h1><button id="homeBtn">☰ Biblioteca</button></header><main>
+</head><body><header><h1>♫ Meu Repertório <small style="font-size:11px;color:#aab8cb">4.31</small></h1><button id="homeBtn">☰ Biblioteca</button></header><main>
 <section id="library"><div class="panel"><div class="toolbar"><button class="primary" id="newBtn">＋ Nova música</button></div><input id="search" placeholder="Pesquisar música ou artista..."><div class="toolbar"><select id="filter"><option value="all">Todas</option><option value="fav">Favoritas</option><option value="set">Repertório de apresentação</option></select><select id="sort"><option value="title">Por música</option><option value="artist">Por artista</option><option value="genre">Por gênero</option></select><select id="genreFilter" aria-label="Filtrar gênero"><option value="">Todos os gêneros</option></select></div><p class="muted">★ Favoritar · ＋ incluir no repertório. Use ↑ e ↓ para organizar a sequência.</p><p class="muted">Suas músicas ficam salvas neste navegador. Faça backups regularmente.</p><div id="songList"></div></div><div class="hint small">Cole uma cifra convencional ou digite acordes entre colchetes: <strong>[E]Minha [A]viola [B7]canta</strong>. A mudança de tom mantém os acordes alinhados com a letra.</div></section>
 <section id="editor" class="hidden"><div class="panel"><h2 id="editorTitle">Nova música</h2><label for="title">Nome da música</label><input id="title" placeholder="Nome da música"><label for="artist">Artista</label><input id="artist" placeholder="Artista (opcional)"><label for="genre">Gênero</label><input id="genre" placeholder="Sertanejo, blues..."><label for="originalKey">Tom original (opcional)</label><select id="originalKey"><option value="">Não informado</option><option>C</option><option>Cm</option><option>C#</option><option>C#m</option><option>Db</option><option>Dbm</option><option>D</option><option>Dm</option><option>D#</option><option>D#m</option><option>Eb</option><option>Ebm</option><option>E</option><option>Em</option><option>F</option><option>Fm</option><option>F#</option><option>F#m</option><option>Gb</option><option>Gbm</option><option>G</option><option>Gm</option><option>G#</option><option>G#m</option><option>Ab</option><option>Abm</option><option>A</option><option>Am</option><option>A#</option><option>A#m</option><option>Bb</option><option>Bbm</option><option>B</option><option>Bm</option></select><label for="content">Letra e cifras</label><textarea id="content" spellcheck="false" placeholder="[E]Minha viola [A]canta\n[B7]Uma canção [E]bonita"></textarea><p class="muted">Use [E], [A], [B7], [F#m], [C/G], [Bb7] etc. Cole cifras convencionais com acordes em linhas separadas ou use colchetes. Ambos os formatos permitem mudar o tom.</p><div class="toolbar"><button class="primary" id="saveBtn">Salvar música</button><button id="cancelBtn">Cancelar</button></div></div></section>
 <section id="viewer" class="hidden"><div class="controls"><div class="controlrow"><button id="backBtn">← Músicas</button><div><button id="downBtn">−</button> <span class="pill" id="keyLabel">Tom original</span> <button id="upBtn">＋</button></div><button id="resetBtn">Tom original</button></div><div class="controlrow" style="margin-top:10px"><button class="primary" id="playBtn">▶ Rolar</button><button id="topBtn">↑ Início</button><label class="small" style="margin:0">Velocidade <input class="speed" id="speed" type="range" min="1" max="10" value="3"></label><span id="speedLabel" class="small">3</span><button id="smallerBtn">A−</button><button id="largerBtn">A＋</button><button id="presentBtn">⛶ Tela</button><button id="wakeBtn">Tela ligada</button><button id="nextBtn">Próxima →</button></div></div><div class="reader"><div class="reader-title"><h2 id="viewTitle"></h2><div class="muted" id="viewArtist"></div></div><div class="lyrics" id="lyrics"></div><div class="toolbar manage" style="margin-top:30px"><button id="editBtn">Editar música</button><button class="danger" id="deleteBtn">Excluir</button></div></div></section>
@@ -38,7 +38,7 @@ body.r38-expanded .rehearsal-v38 .r38-reader{min-height:85vh}
 <div class="panel r38-history" id="historyPanel" hidden><div class="line-actions"><strong>Gravações e referências</strong><button id="refreshRecordings" type="button">Atualizar</button></div><p class="r-status">Áudios ficam neste navegador. Exporte gravações importantes para não perdê-las.</p><div id="recordingsList" class="recordings-list"><span class="r-status">Carregando histórico...</span></div><div class="info-banner">A avaliação automática por IA ainda não está disponível. As avaliações e referências atuais são manuais.</div></div>
 </section>
 <section id="v3tuner" class="rehearse-section"><div class="panel"><h2 class="rehearse-title">Afinador cromático</h2><div class="rehearse-sub">Usa o microfone do celular · voz, viola ou violão</div><div class="tuner-note" id="tunerNote">—</div><div class="tuner-detune" id="tunerCents">Aguardando microfone</div><div class="meter"><div class="needle" id="tunerNeedle"></div></div><button id="tunerToggle" class="primary" style="width:100%">🎤 Iniciar afinador</button><p class="r-status" id="tunerState">Disponível com permissão de microfone em uma página HTTPS.</p><div class="info-banner">Afinador cromático para voz e instrumentos. Sem avaliação durante o modo Tocar.</div></div></section>
-<section id="v3menu" class="rehearse-section"><div class="hidden"><button id="exportBtn">Exportar backup</button><input type="file" id="importFile" accept="application/json,.json"></div><div class="panel"><h2 class="rehearse-title">Meu Repertório</h2><div class="menurow"><span>Músicas e cifras</span><button id="menuLibrary">Abrir</button></div><div class="menurow"><span>Exportar backup</span><button id="menuBackup">Exportar</button></div><div class="menurow"><span>Importar backup</span><button id="menuImport">Importar</button></div><div class="menurow"><span>Versão</span><span class="r-status">4.29 · Ensaio e biblioteca</span></div><div class="menurow"><span>IA Musical</span><span class="r-status">Integração futura</span></div></div></section>
+<section id="v3menu" class="rehearse-section"><div class="hidden"><button id="exportBtn">Exportar backup</button><input type="file" id="importFile" accept="application/json,.json"></div><div class="panel"><h2 class="rehearse-title">Meu Repertório</h2><div class="menurow"><span>Músicas e cifras</span><button id="menuLibrary">Abrir</button></div><div class="menurow"><span>Exportar backup</span><button id="menuBackup">Exportar</button></div><div class="menurow"><span>Importar backup</span><button id="menuImport">Importar</button></div><div class="menurow"><span>Versão</span><span class="r-status">4.31 · Ensaio padronizado</span></div><div class="menurow"><span>IA Musical</span><span class="r-status">Integração futura</span></div></div></section>
 <nav class="navigation" aria-label="Navegação principal"><button class="navitem active" data-tab="library"><span class="ico">♫</span>Músicas</button><button class="navitem" data-tab="v3rehearsal"><span class="ico">🎙</span>Ensaio</button><button class="navitem" data-tab="v3tuner"><span class="ico">♬</span>Afinador</button><button class="navitem" data-tab="v3menu"><span class="ico">☰</span>Menu</button></nav></main><script>
 (()=>{'use strict';const $=id=>document.getElementById(id),STORE='meu_repertorio_v1';let songs=[],current=null,editing=null,shift=0,playing=false,lastFrame=0,raf=0,fontSize=19;const NOTES=['C','C#','D','D#','E','F','F#','G','G#','A','A#','B'],FLAT=['C','Db','D','Eb','E','F','Gb','G','Ab','A','Bb','B'];
 const example={id:'exemplo',title:'Minha Viola (exemplo)',artist:'Exemplo para aprender o aplicativo',content:'[E]Minha viola [A]canta\n[B7]Uma canção [E]bonita\n\n[E]Pelas estradas [A]da vida\n[B7]A música me [E]visita\n\n[Refrão]\n[A]Eu vou tocando [E]assim\n[B7]Com a viola perto de [E]mim'};
@@ -47,7 +47,7 @@ try{const data=JSON.parse(localStorage.getItem(STORE));songs=Array.isArray(data)
 const oldCount=songs.length;
 songs=songs.filter(item=>!(item&& (String(item.id)==='exemplo'||(/minha viola/i.test(String(item.title||''))&&/exemplo/i.test(String(item.artist||''))))));
 if(songs.length!==oldCount){try{localStorage.setItem(STORE,JSON.stringify(songs))}catch(_){}}
-// v4.30: canonical genre migration; retain every song and its ID.
+// v4.31: canonical genre migration; retain every song and its ID.
 const genreKey=g=>String(g||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').trim().replace(/\s+/g,' ').toLocaleLowerCase('pt-BR');
 const genreNames=new Map();let genreChanged=false;
 for(const item of songs){if(!item)continue;const raw=String(item.genre||'');const key=genreKey(raw);if(!key)continue;
@@ -1112,4 +1112,73 @@ document.addEventListener('visibilitychange',()=>{if(document.hidden&&mode==='au
 window.addEventListener('pagehide',stopLoop);
 })();
 </script>
-<script id="v429-fullscreen-nav-reset">document.querySelectorAll('.navigation .navitem').forEach(b=>b.addEventListener('click',()=>{document.body.classList.remove('r38-expanded');const full=document.getElementById('r38Full');if(full)full.textContent='⛶ Tela'}));</script></body></html>
+<script id="v429-fullscreen-nav-reset">document.querySelectorAll('.navigation .navitem').forEach(b=>b.addEventListener('click',()=>{document.body.classList.remove('r38-expanded');const full=document.getElementById('r38Full');if(full)full.textContent='⛶ Tela'}));</script>
+<style id="v431-rehearsal-matched-viewer">
+/* v4.31: same command hierarchy as the Repertorio reader, compact on mobile. */
+#v3rehearsal .rehearsal-toolbar{gap:7px!important;padding:11px!important}
+#v3rehearsal .r38-heading{margin:0!important}
+#v3rehearsal #rsong{margin:0!important;min-height:42px!important}
+#v3rehearsal #v427ScrollPanel{
+ order:3!important;width:100%!important;margin:0!important;padding:7px!important;
+ display:flex!important;align-items:center!important;flex-wrap:wrap!important;
+ gap:7px!important;border-radius:12px!important;
+}
+#v3rehearsal #v427ScrollPanel .v430-run{flex:0 0 auto!important;gap:5px!important}
+#v3rehearsal #v427ScrollPanel button{min-height:36px!important;height:36px!important;padding:5px 9px!important;font-size:12px!important}
+#v3rehearsal #v427ScrollPanel label{flex:1 1 155px!important;min-width:115px!important;gap:5px!important;font-size:12px!important}
+#v3rehearsal #v427ScrollPanel input{min-width:45px!important;width:100%!important}
+#v3rehearsal #v427ScrollStatus{display:none!important}
+#v3rehearsal .r38-secondary{order:4!important;display:flex!important;align-items:center!important;justify-content:center!important;gap:5px!important;flex-wrap:wrap!important}
+#v3rehearsal .r38-secondary button{min-height:34px!important;height:34px!important;flex:1 1 auto!important;padding:5px 7px!important;font-size:12px!important}
+#v3rehearsal #r431Wake{min-height:34px!important;height:34px!important;white-space:nowrap!important}
+#v3rehearsal #r431Wake.r431-on{background:#653599!important;border-color:#bd85ef!important;color:#fff!important}
+#v3rehearsal .r38-folds{order:5!important}
+#v3rehearsal .r421-bottom-actions{order:6!important;margin:0!important}
+#v3rehearsal #r410Status{order:7!important;margin:0!important}
+#v3rehearsal #recordStatus{order:8!important}
+#v3rehearsal .r38-metro{order:9!important}
+@media(max-width:410px){
+ #v3rehearsal #v427ScrollPanel .v430-run{flex:1 1 100%!important}
+ #v3rehearsal #v427ScrollPanel label{flex:1 1 100%!important}
+}
+</style>
+<script id="v431-rehearsal-matched-viewer">
+(()=>{'use strict';
+const $=id=>document.getElementById(id);
+const toolbar=document.querySelector('#v3rehearsal .rehearsal-toolbar');
+const panel=$('v427ScrollPanel'),secondary=toolbar?.querySelector('.r38-secondary');
+const folds=toolbar?.querySelector('.r38-folds'),actions=toolbar?.querySelector('.r421-bottom-actions');
+if(!toolbar||!panel||!secondary||!folds||!actions)return;
+const song=$('rsong');
+if(song) song.insertAdjacentElement('afterend',panel);
+panel.insertAdjacentElement('afterend',secondary);
+secondary.insertAdjacentElement('afterend',folds);
+folds.insertAdjacentElement('afterend',actions);
+// Keep screen awake only on request; independent from the viewer's Wake Lock button.
+const wakeButton=document.createElement('button');
+wakeButton.id='r431Wake';wakeButton.type='button';wakeButton.textContent='Tela ligada';
+wakeButton.setAttribute('aria-pressed','false');
+const full=$('r38Full');
+if(full)full.insertAdjacentElement('afterend',wakeButton);else secondary.append(wakeButton);
+let wanted=false,lock=null;
+function draw(){wakeButton.classList.toggle('r431-on',wanted&&!!lock);wakeButton.setAttribute('aria-pressed',String(wanted&&!!lock));wakeButton.textContent=wanted&&lock?'Tela ligada ✓':'Tela ligada'}
+async function acquire(){
+ if(!wanted||document.hidden||!document.getElementById('v3rehearsal')||document.getElementById('v3rehearsal').hidden)return;
+ try{
+  if(!navigator.wakeLock?.request)throw new Error('Indisponível neste navegador');
+  const request=await navigator.wakeLock.request('screen');
+  if(!wanted){await request.release();return}
+  lock=request;draw();
+  request.addEventListener('release',()=>{if(lock===request){lock=null;draw()}});
+ }catch(err){wanted=false;lock=null;draw();alert('Não foi possível manter a tela ligada: '+err.message)}
+}
+async function release(){wanted=false;const old=lock;lock=null;draw();if(old)try{await old.release()}catch(e){}}
+wakeButton.addEventListener('click',()=>{if(wanted)release();else{wanted=true;acquire()}});
+document.addEventListener('visibilitychange',()=>{if(document.hidden){draw()}else if(wanted&&!lock)acquire()});
+document.querySelectorAll('.navigation [data-tab]').forEach(button=>button.addEventListener('click',()=>{
+ if(button.dataset.tab!=='v3rehearsal')release();
+},true));
+window.addEventListener('pagehide',release);
+})();
+</script>
+</body></html>
