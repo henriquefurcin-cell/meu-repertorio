@@ -32,7 +32,7 @@ body.r38-expanded .rehearsal-v38 .r38-reader{min-height:85vh}
 #v3rehearsal #v427ScrollPanel button{padding:5px 7px!important;font-size:12px!important}
 #v3rehearsal #v427ScrollPanel .v430-run button{white-space:nowrap!important}
 @media(max-width:420px){#v3rehearsal #v427ScrollPanel{grid-template-columns:auto minmax(0,1fr)!important}#v3rehearsal #v427ScrollPanel label{grid-column:2!important}#v3rehearsal #v427ScrollPanel .v430-run{grid-column:1!important}}
-</style></head><body><header><h1>♫ Meu Repertório <small style="font-size:11px;color:#aab8cb">4.36</small></h1><button id="homeBtn">☰ Biblioteca</button></header><main>
+</style></head><body><header><h1>♫ Meu Repertório <small style="font-size:11px;color:#aab8cb">4.37</small></h1><button id="homeBtn">☰ Biblioteca</button></header><main>
 <section id="library"><div class="panel"><div class="toolbar"><button class="primary" id="newBtn">＋ Nova música</button></div><input id="search" placeholder="Pesquisar música ou artista..."><div class="toolbar"><select id="filter"><option value="all">Todas</option><option value="fav">Favoritas</option><option value="set">Repertório de apresentação</option></select><select id="sort"><option value="title">Por música</option><option value="artist">Por artista</option><option value="genre">Por gênero</option></select><select id="genreFilter" aria-label="Filtrar gênero"><option value="">Todos os gêneros</option></select></div><p class="muted">★ Favoritar · ＋ incluir no repertório. Use ↑ e ↓ para organizar a sequência.</p><p class="muted">Suas músicas ficam salvas neste navegador. Faça backups regularmente.</p><div id="songList"></div></div><div class="hint small">Cole uma cifra convencional ou digite acordes entre colchetes: <strong>[E]Minha [A]viola [B7]canta</strong>. A mudança de tom mantém os acordes alinhados com a letra.</div></section>
 <section id="editor" class="hidden"><div class="panel"><h2 id="editorTitle">Nova música</h2><label for="title">Nome da música</label><input id="title" placeholder="Nome da música"><label for="artist">Artista</label><input id="artist" placeholder="Artista (opcional)"><label for="genre">Gênero</label><input id="genre" placeholder="Sertanejo, blues..."><label for="originalKey">Tom original (opcional)</label><select id="originalKey"><option value="">Não informado</option><option>C</option><option>Cm</option><option>C#</option><option>C#m</option><option>Db</option><option>Dbm</option><option>D</option><option>Dm</option><option>D#</option><option>D#m</option><option>Eb</option><option>Ebm</option><option>E</option><option>Em</option><option>F</option><option>Fm</option><option>F#</option><option>F#m</option><option>Gb</option><option>Gbm</option><option>G</option><option>Gm</option><option>G#</option><option>G#m</option><option>Ab</option><option>Abm</option><option>A</option><option>Am</option><option>A#</option><option>A#m</option><option>Bb</option><option>Bbm</option><option>B</option><option>Bm</option></select><label for="content">Letra e cifras</label><textarea id="content" spellcheck="false" placeholder="[E]Minha viola [A]canta\n[B7]Uma canção [E]bonita"></textarea><p class="muted">Use [E], [A], [B7], [F#m], [C/G], [Bb7] etc. Cole cifras convencionais com acordes em linhas separadas ou use colchetes. Ambos os formatos permitem mudar o tom.</p><div class="toolbar"><button class="primary" id="saveBtn">Salvar música</button><button id="cancelBtn">Cancelar</button></div></div></section>
 <section id="viewer" class="hidden"><div class="controls"><div class="controlrow"><button id="backBtn">← Músicas</button><div><button id="downBtn">−</button> <span class="pill" id="keyLabel">Tom original</span> <button id="upBtn">＋</button></div><button id="resetBtn">Tom original</button></div><div class="controlrow" style="margin-top:10px"><button class="primary" id="playBtn">▶ Rolar</button><button id="topBtn">↑ Início</button><label class="small" style="margin:0">Velocidade <input class="speed" id="speed" type="range" min="1" max="10" value="3"></label><span id="speedLabel" class="small">3</span><button id="smallerBtn">A−</button><button id="largerBtn">A＋</button><button id="presentBtn">⛶ Tela</button><button id="wakeBtn">Tela ligada</button><button id="nextBtn">Próxima →</button></div></div><div class="reader"><div class="reader-title"><h2 id="viewTitle"></h2><div class="muted" id="viewArtist"></div></div><div class="lyrics" id="lyrics"></div><div class="toolbar manage" style="margin-top:30px"><button id="editBtn">Editar música</button><button class="danger" id="deleteBtn">Excluir</button></div></div></section>
@@ -50,7 +50,7 @@ body.r38-expanded .rehearsal-v38 .r38-reader{min-height:85vh}
 <div class="panel r38-history" id="historyPanel" hidden><div class="line-actions"><strong>Minhas gravações</strong><button id="refreshRecordings" type="button">Atualizar</button></div><p class="r-status">Áudios ficam neste navegador. Exporte gravações importantes para não perdê-las.</p><div id="recordingsList" class="recordings-list"><span class="r-status">Carregando histórico...</span></div></div>
 </section>
 <section id="v3tuner" class="rehearse-section"><div class="panel"><h2 class="rehearse-title">Afinador cromático</h2><div class="rehearse-sub">Usa o microfone do celular · voz, viola ou violão</div><div class="tuner-note" id="tunerNote">—</div><div class="tuner-detune" id="tunerCents">Aguardando microfone</div><div class="meter"><div class="needle" id="tunerNeedle"></div></div><button id="tunerToggle" class="primary" style="width:100%">🎤 Iniciar afinador</button><p class="r-status" id="tunerState">Disponível com permissão de microfone em uma página HTTPS.</p><div class="info-banner">Afinador cromático para voz e instrumentos. Sem avaliação durante o modo Tocar.</div></div></section>
-<section id="v3menu" class="rehearse-section"><div class="hidden"><button id="exportBtn">Exportar backup</button><input type="file" id="importFile" accept="application/json,.json"></div><div class="panel"><h2 class="rehearse-title">Meu Repertório</h2><div class="menurow"><span>Músicas e cifras</span><button id="menuLibrary">Abrir</button></div><div class="menurow"><span>Exportar backup</span><button id="menuBackup">Exportar</button></div><div class="menurow"><span>Importar backup</span><button id="menuImport">Importar</button></div><div class="menurow"><span>Versão</span><span class="r-status">4.36 · Ensaio padronizado</span></div><div class="menurow"><span>IA Musical</span><span class="r-status">Integração futura</span></div></div></section>
+<section id="v3menu" class="rehearse-section"><div class="hidden"><button id="exportBtn">Exportar backup</button><input type="file" id="importFile" accept="application/json,.json"></div><div class="panel"><h2 class="rehearse-title">Meu Repertório</h2><div class="menurow"><span>Músicas e cifras</span><button id="menuLibrary">Abrir</button></div><div class="menurow"><span>Exportar backup</span><button id="menuBackup">Exportar</button></div><div class="menurow"><span>Importar backup</span><button id="menuImport">Importar</button></div><div class="menurow"><span>Versão</span><span class="r-status">4.37 · Ensaio padronizado</span></div><div class="menurow"><span>IA Musical</span><span class="r-status">Integração futura</span></div></div></section>
 <nav class="navigation" aria-label="Navegação principal"><button class="navitem active" data-tab="library"><span class="ico">♫</span>Músicas</button><button class="navitem" data-tab="v3rehearsal"><span class="ico">🎙</span>Ensaio</button><button class="navitem" data-tab="v3tuner"><span class="ico">♬</span>Afinador</button><button class="navitem" data-tab="v3menu"><span class="ico">☰</span>Menu</button></nav></main><script>
 (()=>{'use strict';const $=id=>document.getElementById(id),STORE='meu_repertorio_v1';let songs=[],current=null,editing=null,shift=0,playing=false,lastFrame=0,raf=0,fontSize=19;const NOTES=['C','C#','D','D#','E','F','F#','G','G#','A','A#','B'],FLAT=['C','Db','D','Eb','E','F','Gb','G','Ab','A','Bb','B'];
 const example={id:'exemplo',title:'Minha Viola (exemplo)',artist:'Exemplo para aprender o aplicativo',content:'[E]Minha viola [A]canta\n[B7]Uma canção [E]bonita\n\n[E]Pelas estradas [A]da vida\n[B7]A música me [E]visita\n\n[Refrão]\n[A]Eu vou tocando [E]assim\n[B7]Com a viola perto de [E]mim'};
@@ -59,7 +59,7 @@ try{const data=JSON.parse(localStorage.getItem(STORE));songs=Array.isArray(data)
 const oldCount=songs.length;
 songs=songs.filter(item=>!(item&& (String(item.id)==='exemplo'||(/minha viola/i.test(String(item.title||''))&&/exemplo/i.test(String(item.artist||''))))));
 if(songs.length!==oldCount){try{localStorage.setItem(STORE,JSON.stringify(songs))}catch(_){}}
-// v4.36: canonical genre migration; retain every song and its ID.
+// v4.37: canonical genre migration; retain every song and its ID.
 const genreKey=g=>String(g||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').trim().replace(/\s+/g,' ').toLocaleLowerCase('pt-BR');
 const genreNames=new Map();let genreChanged=false;
 for(const item of songs){if(!item)continue;const raw=String(item.genre||'');const key=genreKey(raw);if(!key)continue;
@@ -170,7 +170,7 @@ function audioFor(item){const a=el('audio','v434-audio');a.controls=true;a.prelo
 function showAnalysis(item,output){
  output.hidden=false;output.replaceChildren();
  output.append(el('strong','','Análise do ensaio · experimental'));
- const status=el('p','','Procurando trechos tonais estáveis...');output.append(status);
+ const status=el('p','','Comparando áudio original e frequências vocais...');output.append(status);
  const details=el('div','v435-results');output.append(details);
  const noteNames=['Dó','Dó♯','Ré','Mi♭','Mi','Fá','Fá♯','Sol','Sol♯','Lá','Si♭','Si'];
  const note=m=>noteNames[((Math.round(m)%12)+12)%12];
@@ -198,14 +198,31 @@ function showAnalysis(item,output){
    const AC=window.AudioContext||window.webkitAudioContext;if(!AC)throw Error('Áudio não suportado');
    ctx=new AC();const buf=await ctx.decodeAudioData(await item.blob.arrayBuffer());
    const sr=buf.sampleRate,channels=buf.numberOfChannels,windowSize=4096;
+   // Offline vocal-frequency emphasis is a diagnostic filter, not source separation.
+   let filtered=null;
+   try{
+     const offline=new OfflineAudioContext(1,buf.length,sr);
+     const source=offline.createBufferSource();source.buffer=buf;
+     const hp=offline.createBiquadFilter();hp.type='highpass';hp.frequency.value=180;hp.Q.value=.7;
+     const lp=offline.createBiquadFilter();lp.type='lowpass';lp.frequency.value=1100;lp.Q.value=.7;
+     source.connect(hp);hp.connect(lp);lp.connect(offline.destination);source.start();
+     filtered=(await offline.startRendering()).getChannelData(0);
+   }catch(e){filtered=null}
+
    const hop=Math.max(windowSize,Math.floor(sr*.22)),total=Math.floor((buf.length-windowSize)/hop)+1;
    const step=Math.max(1,Math.ceil(total/500)),found=[],frame=new Float32Array(windowSize);
    const channelData=Array.from({length:channels},(_,i)=>buf.getChannelData(i));
+   const focused=[],filteredFrame=new Float32Array(windowSize);
    for(let k=0;k<total;k+=step){
      const offset=k*hop;
      for(let i=0;i<windowSize;i++){let v=0;for(let c=0;c<channels;c++)v+=channelData[c][offset+i]||0;frame[i]=v/channels}
      const result=pitch(frame,sr);
      if(result)found.push({...result,time:offset/sr});
+     if(filtered){
+       for(let i=0;i<windowSize;i++)filteredFrame[i]=filtered[offset+i]||0;
+       const vocalCandidate=pitch(filteredFrame,sr);
+       if(vocalCandidate)focused.push({...vocalCandidate,time:offset/sr});
+     }
      if(k%40===0)await new Promise(resolve=>setTimeout(resolve,0));
    }
    // Remove isolated detections and octave jumps. This improves readability but does NOT separate voice and instrument.
@@ -225,8 +242,22 @@ function showAnalysis(item,output){
    const percentile=q=>values[Math.min(values.length-1,Math.floor((values.length-1)*q))];
    const low=percentile(.10),high=percentile(.90);
    details.append(el('p','','Faixa tonal do áudio: aproximadamente '+note(low)+' até '+note(high)+'.'));
-   const warning=el('p','v436-warning','Voz + violão: estas notas podem vir de qualquer um dos dois. Ainda não é possível medir o desvio da voz em relação ao violão nem recomendar automaticamente um tom confiável.');
-   details.append(warning);
+   let matched=0,compared=0;
+   if(filtered&&focused.length){
+     const tolerance=hop*step/sr*0.55;
+     for(const a of stable){
+       const b=focused.find(x=>Math.abs(x.time-a.time)<=tolerance);
+       if(b){compared++;if(Math.abs(a.midi-b.midi)<.65)matched++}
+     }
+   }
+   if(compared>=10){
+     const agreement=Math.round(100*matched/compared);
+     details.append(el('p','','Concordância entre leitura original e áudio filtrado: '+agreement+'%.'));
+     details.append(el('p','v436-warning',agreement<55?'As leituras mudaram bastante com o filtro. O acompanhamento provavelmente interfere; não use estas notas para julgar sua afinação.':'As duas leituras foram semelhantes, mas isso não comprova que a nota identificada seja da voz.'));
+   }else{
+     details.append(el('p','v436-warning','Não foi possível comparar as duas leituras com confiança.'));
+   }
+   details.append(el('p','v436-warning','O filtro destaca parte das frequências vocais, mas não separa voz e violão. Ainda não é possível medir a afinação da voz em relação ao instrumento nem sugerir automaticamente o tom ideal.'));
    const box=el('div','v435-tone');
    box.append(el('strong','','Ajuste do tom pelo conforto vocal'));
    box.append(el('p','','Como foi cantar esta música?'));
@@ -251,7 +282,7 @@ function showAnalysis(item,output){
      btn('Confortável',()=>suggest(0,'Mantenha o tom atual e compare com outros ensaios.'))
    );
    box.append(buttons,result);details.append(box);
-   if(fraction<.35)details.append(el('p','','Dica: deixe o celular mais perto da boca e toque o violão um pouco mais baixo para melhorar a leitura.'));
+   if(fraction<.35)details.append(el('p','','Para melhorar a leitura, deixe o celular mais próximo da boca e o violão um pouco mais baixo.'));
  }catch(e){status.textContent='Não foi possível analisar este áudio: '+e.message}
  finally{try{await ctx?.close()}catch(e){}}
  })();
@@ -1210,7 +1241,7 @@ window.addEventListener('pagehide',stopLoop);
 </script>
 <script id="v429-fullscreen-nav-reset">document.querySelectorAll('.navigation .navitem').forEach(b=>b.addEventListener('click',()=>{document.body.classList.remove('r38-expanded');const full=document.getElementById('r38Full');if(full)full.textContent='⛶ Tela'}));</script>
 <style id="v431-rehearsal-matched-viewer">
-/* v4.36: same command hierarchy as the Repertorio reader, compact on mobile. */
+/* v4.37: same command hierarchy as the Repertorio reader, compact on mobile. */
 #v3rehearsal .rehearsal-toolbar{gap:7px!important;padding:11px!important}
 #v3rehearsal .r38-heading{margin:0!important}
 #v3rehearsal #rsong{margin:0!important;min-height:42px!important}
@@ -1342,4 +1373,7 @@ html body #v3rehearsal #v427ScrollPanel label input{min-width:0!important;flex:1
 #v416HistoryPage .v434-analysis p{margin:7px 0!important}
 #v416HistoryPage .v436-warning{color:#d3bddf!important;font-size:12px!important}
 #v416HistoryPage .v435-tone{margin-top:8px!important;padding-top:8px!important}
+</style><style id="v437">
+#v416HistoryPage .v434-analysis p{margin:6px 0!important}
+#v416HistoryPage .v435-tone-buttons{gap:4px!important}
 </style></body></html>
