@@ -32,7 +32,7 @@ body.r38-expanded .rehearsal-v38 .r38-reader{min-height:85vh}
 #v3rehearsal #v427ScrollPanel button{padding:5px 7px!important;font-size:12px!important}
 #v3rehearsal #v427ScrollPanel .v430-run button{white-space:nowrap!important}
 @media(max-width:420px){#v3rehearsal #v427ScrollPanel{grid-template-columns:auto minmax(0,1fr)!important}#v3rehearsal #v427ScrollPanel label{grid-column:2!important}#v3rehearsal #v427ScrollPanel .v430-run{grid-column:1!important}}
-</style></head><body><header><h1>♫ Meu Repertório <small style="font-size:11px;color:#aab8cb">4.34</small></h1><button id="homeBtn">☰ Biblioteca</button></header><main>
+</style></head><body><header><h1>♫ Meu Repertório <small style="font-size:11px;color:#aab8cb">4.35</small></h1><button id="homeBtn">☰ Biblioteca</button></header><main>
 <section id="library"><div class="panel"><div class="toolbar"><button class="primary" id="newBtn">＋ Nova música</button></div><input id="search" placeholder="Pesquisar música ou artista..."><div class="toolbar"><select id="filter"><option value="all">Todas</option><option value="fav">Favoritas</option><option value="set">Repertório de apresentação</option></select><select id="sort"><option value="title">Por música</option><option value="artist">Por artista</option><option value="genre">Por gênero</option></select><select id="genreFilter" aria-label="Filtrar gênero"><option value="">Todos os gêneros</option></select></div><p class="muted">★ Favoritar · ＋ incluir no repertório. Use ↑ e ↓ para organizar a sequência.</p><p class="muted">Suas músicas ficam salvas neste navegador. Faça backups regularmente.</p><div id="songList"></div></div><div class="hint small">Cole uma cifra convencional ou digite acordes entre colchetes: <strong>[E]Minha [A]viola [B7]canta</strong>. A mudança de tom mantém os acordes alinhados com a letra.</div></section>
 <section id="editor" class="hidden"><div class="panel"><h2 id="editorTitle">Nova música</h2><label for="title">Nome da música</label><input id="title" placeholder="Nome da música"><label for="artist">Artista</label><input id="artist" placeholder="Artista (opcional)"><label for="genre">Gênero</label><input id="genre" placeholder="Sertanejo, blues..."><label for="originalKey">Tom original (opcional)</label><select id="originalKey"><option value="">Não informado</option><option>C</option><option>Cm</option><option>C#</option><option>C#m</option><option>Db</option><option>Dbm</option><option>D</option><option>Dm</option><option>D#</option><option>D#m</option><option>Eb</option><option>Ebm</option><option>E</option><option>Em</option><option>F</option><option>Fm</option><option>F#</option><option>F#m</option><option>Gb</option><option>Gbm</option><option>G</option><option>Gm</option><option>G#</option><option>G#m</option><option>Ab</option><option>Abm</option><option>A</option><option>Am</option><option>A#</option><option>A#m</option><option>Bb</option><option>Bbm</option><option>B</option><option>Bm</option></select><label for="content">Letra e cifras</label><textarea id="content" spellcheck="false" placeholder="[E]Minha viola [A]canta\n[B7]Uma canção [E]bonita"></textarea><p class="muted">Use [E], [A], [B7], [F#m], [C/G], [Bb7] etc. Cole cifras convencionais com acordes em linhas separadas ou use colchetes. Ambos os formatos permitem mudar o tom.</p><div class="toolbar"><button class="primary" id="saveBtn">Salvar música</button><button id="cancelBtn">Cancelar</button></div></div></section>
 <section id="viewer" class="hidden"><div class="controls"><div class="controlrow"><button id="backBtn">← Músicas</button><div><button id="downBtn">−</button> <span class="pill" id="keyLabel">Tom original</span> <button id="upBtn">＋</button></div><button id="resetBtn">Tom original</button></div><div class="controlrow" style="margin-top:10px"><button class="primary" id="playBtn">▶ Rolar</button><button id="topBtn">↑ Início</button><label class="small" style="margin:0">Velocidade <input class="speed" id="speed" type="range" min="1" max="10" value="3"></label><span id="speedLabel" class="small">3</span><button id="smallerBtn">A−</button><button id="largerBtn">A＋</button><button id="presentBtn">⛶ Tela</button><button id="wakeBtn">Tela ligada</button><button id="nextBtn">Próxima →</button></div></div><div class="reader"><div class="reader-title"><h2 id="viewTitle"></h2><div class="muted" id="viewArtist"></div></div><div class="lyrics" id="lyrics"></div><div class="toolbar manage" style="margin-top:30px"><button id="editBtn">Editar música</button><button class="danger" id="deleteBtn">Excluir</button></div></div></section>
@@ -50,7 +50,7 @@ body.r38-expanded .rehearsal-v38 .r38-reader{min-height:85vh}
 <div class="panel r38-history" id="historyPanel" hidden><div class="line-actions"><strong>Minhas gravações</strong><button id="refreshRecordings" type="button">Atualizar</button></div><p class="r-status">Áudios ficam neste navegador. Exporte gravações importantes para não perdê-las.</p><div id="recordingsList" class="recordings-list"><span class="r-status">Carregando histórico...</span></div></div>
 </section>
 <section id="v3tuner" class="rehearse-section"><div class="panel"><h2 class="rehearse-title">Afinador cromático</h2><div class="rehearse-sub">Usa o microfone do celular · voz, viola ou violão</div><div class="tuner-note" id="tunerNote">—</div><div class="tuner-detune" id="tunerCents">Aguardando microfone</div><div class="meter"><div class="needle" id="tunerNeedle"></div></div><button id="tunerToggle" class="primary" style="width:100%">🎤 Iniciar afinador</button><p class="r-status" id="tunerState">Disponível com permissão de microfone em uma página HTTPS.</p><div class="info-banner">Afinador cromático para voz e instrumentos. Sem avaliação durante o modo Tocar.</div></div></section>
-<section id="v3menu" class="rehearse-section"><div class="hidden"><button id="exportBtn">Exportar backup</button><input type="file" id="importFile" accept="application/json,.json"></div><div class="panel"><h2 class="rehearse-title">Meu Repertório</h2><div class="menurow"><span>Músicas e cifras</span><button id="menuLibrary">Abrir</button></div><div class="menurow"><span>Exportar backup</span><button id="menuBackup">Exportar</button></div><div class="menurow"><span>Importar backup</span><button id="menuImport">Importar</button></div><div class="menurow"><span>Versão</span><span class="r-status">4.34 · Ensaio padronizado</span></div><div class="menurow"><span>IA Musical</span><span class="r-status">Integração futura</span></div></div></section>
+<section id="v3menu" class="rehearse-section"><div class="hidden"><button id="exportBtn">Exportar backup</button><input type="file" id="importFile" accept="application/json,.json"></div><div class="panel"><h2 class="rehearse-title">Meu Repertório</h2><div class="menurow"><span>Músicas e cifras</span><button id="menuLibrary">Abrir</button></div><div class="menurow"><span>Exportar backup</span><button id="menuBackup">Exportar</button></div><div class="menurow"><span>Importar backup</span><button id="menuImport">Importar</button></div><div class="menurow"><span>Versão</span><span class="r-status">4.35 · Ensaio padronizado</span></div><div class="menurow"><span>IA Musical</span><span class="r-status">Integração futura</span></div></div></section>
 <nav class="navigation" aria-label="Navegação principal"><button class="navitem active" data-tab="library"><span class="ico">♫</span>Músicas</button><button class="navitem" data-tab="v3rehearsal"><span class="ico">🎙</span>Ensaio</button><button class="navitem" data-tab="v3tuner"><span class="ico">♬</span>Afinador</button><button class="navitem" data-tab="v3menu"><span class="ico">☰</span>Menu</button></nav></main><script>
 (()=>{'use strict';const $=id=>document.getElementById(id),STORE='meu_repertorio_v1';let songs=[],current=null,editing=null,shift=0,playing=false,lastFrame=0,raf=0,fontSize=19;const NOTES=['C','C#','D','D#','E','F','F#','G','G#','A','A#','B'],FLAT=['C','Db','D','Eb','E','F','Gb','G','Ab','A','Bb','B'];
 const example={id:'exemplo',title:'Minha Viola (exemplo)',artist:'Exemplo para aprender o aplicativo',content:'[E]Minha viola [A]canta\n[B7]Uma canção [E]bonita\n\n[E]Pelas estradas [A]da vida\n[B7]A música me [E]visita\n\n[Refrão]\n[A]Eu vou tocando [E]assim\n[B7]Com a viola perto de [E]mim'};
@@ -59,7 +59,7 @@ try{const data=JSON.parse(localStorage.getItem(STORE));songs=Array.isArray(data)
 const oldCount=songs.length;
 songs=songs.filter(item=>!(item&& (String(item.id)==='exemplo'||(/minha viola/i.test(String(item.title||''))&&/exemplo/i.test(String(item.artist||''))))));
 if(songs.length!==oldCount){try{localStorage.setItem(STORE,JSON.stringify(songs))}catch(_){}}
-// v4.34: canonical genre migration; retain every song and its ID.
+// v4.35: canonical genre migration; retain every song and its ID.
 const genreKey=g=>String(g||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').trim().replace(/\s+/g,' ').toLocaleLowerCase('pt-BR');
 const genreNames=new Map();let genreChanged=false;
 for(const item of songs){if(!item)continue;const raw=String(item.genre||'');const key=genreKey(raw);if(!key)continue;
@@ -167,13 +167,90 @@ function download(blob,name){const u=URL.createObjectURL(blob),a=document.create
 function el(tag,cls,txt){const n=document.createElement(tag);if(cls)n.className=cls;if(txt!==undefined)n.textContent=txt;return n}
 function btn(label,fn,cls){const b=el('button',cls||'',label);b.type='button';b.onclick=fn;return b}
 function audioFor(item){const a=el('audio','v434-audio');a.controls=true;a.preload='metadata';const u=URL.createObjectURL(item.blob);urls.push(u);a.src=u;return a}
-function showAnalysis(item,output){output.hidden=false;output.replaceChildren();output.append(el('strong','','Análise da gravação'));
-output.append(el('p','','A análise por IA de afinação e ritmo ainda depende de uma integração específica. Nenhum áudio foi enviado para serviços externos.'));
-const status=el('p','','Verificando características básicas do áudio no aparelho...');output.append(status);
-(async()=>{let ctx;try{const buffer=await item.blob.arrayBuffer();const AC=window.AudioContext||window.webkitAudioContext;if(!AC)throw Error('Análise local indisponível neste navegador');ctx=new AC();const decoded=await ctx.decodeAudioData(buffer);const length=decoded.length;const stride=Math.max(1,Math.floor(length/150000));let count=0,sum=0,peaks=0;for(let ch=0;ch<decoded.numberOfChannels;ch++){const data=decoded.getChannelData(ch);for(let i=0;i<data.length;i+=stride){const v=Math.abs(data[i]);sum+=v*v;count++;if(v>=.99)peaks++}}const rms=Math.sqrt(sum/Math.max(1,count));const seconds=Math.round(decoded.duration);const duration=Math.floor(seconds/60)+':'+String(seconds%60).padStart(2,'0');status.textContent='Duração: '+duration+' · Nível médio: '+(rms<.008?'muito baixo':rms<.04?'baixo':rms>.35?'alto':'adequado')+(peaks/count>.002?' · Possível distorção por volume elevado':'')+'.';}catch(e){status.textContent='Não foi possível medir este áudio neste aparelho: '+e.message}finally{try{await ctx?.close()}catch(e){}}})();}
+function showAnalysis(item,output){
+ output.hidden=false;output.replaceChildren();
+ output.append(el('strong','','Análise vocal local'));
+ const status=el('p','','Analisando notas predominantes do áudio...');output.append(status);
+ const details=el('div','v435-results');output.append(details);
+ const noteNames=['Dó','Dó♯','Ré','Mi♭','Mi','Fá','Fá♯','Sol','Sol♯','Lá','Si♭','Si'];
+ const note=m=>noteNames[((Math.round(m)%12)+12)%12];
+ function pitch(frame,sr){
+   let mean=0;for(let i=0;i<frame.length;i++)mean+=frame[i];mean/=frame.length;
+   let energy=0;for(let i=0;i<frame.length;i++){const v=frame[i]-mean;energy+=v*v}
+   const rms=Math.sqrt(energy/frame.length);if(rms<.012)return null;
+   const minLag=Math.max(2,Math.floor(sr/700)),maxLag=Math.min(Math.floor(sr/85),Math.floor(frame.length/2));
+   let best=-1,bestLag=0,second=0;
+   for(let lag=minLag;lag<=maxLag;lag++){
+     let cross=0,a=0,b=0;
+     for(let i=0;i<frame.length-lag;i+=2){const x=frame[i]-mean,y=frame[i+lag]-mean;cross+=x*y;a+=x*x;b+=y*y}
+     const corr=cross/Math.sqrt(a*b+1e-12);
+     if(corr>best){best=corr;bestLag=lag}
+   }
+   if(best<.78||!bestLag)return null;
+   // Refine lag locally for less jitter.
+   const corrAt=lag=>{let cross=0,a=0,b=0;for(let i=0;i<frame.length-lag;i+=2){const x=frame[i]-mean,y=frame[i+lag]-mean;cross+=x*y;a+=x*x;b+=y*y}return cross/Math.sqrt(a*b+1e-12)};
+   const c0=corrAt(bestLag),cl=bestLag>minLag?corrAt(bestLag-1):c0,cr=bestLag<maxLag?corrAt(bestLag+1):c0;
+   const denom=cl-2*c0+cr,delta=Math.abs(denom)>1e-8?Math.max(-.5,Math.min(.5,.5*(cl-cr)/denom)):0;
+   const hz=sr/(bestLag+delta);return {midi:69+12*Math.log2(hz/440),confidence:best,rms};
+ }
+ (async()=>{let ctx;
+ try{
+   const AC=window.AudioContext||window.webkitAudioContext;if(!AC)throw Error('Áudio não suportado');
+   ctx=new AC();const buf=await ctx.decodeAudioData(await item.blob.arrayBuffer());
+   const sr=buf.sampleRate,channels=buf.numberOfChannels,windowSize=4096;
+   const hop=Math.max(windowSize,Math.floor(sr*.22)),total=Math.floor((buf.length-windowSize)/hop)+1;
+   const step=Math.max(1,Math.ceil(total/360)),found=[],frame=new Float32Array(windowSize);
+   const channelData=Array.from({length:channels},(_,i)=>buf.getChannelData(i));
+   for(let k=0;k<total;k+=step){
+     const offset=k*hop;
+     for(let i=0;i<windowSize;i++){let v=0;for(let c=0;c<channels;c++)v+=channelData[c][offset+i]||0;frame[i]=v/channels}
+     const result=pitch(frame,sr);
+     if(result)found.push({...result,time:offset/sr});
+     if(k%40===0)await new Promise(resolve=>setTimeout(resolve,0));
+   }
+   const measured=Math.ceil(total/step),fraction=found.length/Math.max(1,measured);
+   const dur=Math.round(buf.duration),duration=Math.floor(dur/60)+':'+String(dur%60).padStart(2,'0');
+   status.textContent='Duração: '+duration+' · Trechos com nota identificável: '+Math.round(fraction*100)+'%.';
+   if(found.length<10||fraction<.12){
+     details.append(el('p','','Não há notas estáveis suficientes para sugerir um tom. Tente gravar sua voz mais próxima do microfone, com a viola um pouco mais baixa.'));
+     return;
+   }
+   const values=found.map(x=>x.midi).sort((a,b)=>a-b);
+   const percentile=q=>values[Math.min(values.length-1,Math.floor((values.length-1)*q))];
+   const low=percentile(.10),high=percentile(.90);
+   details.append(el('p','','Notas predominantes detectadas: aproximadamente '+note(low)+' até '+note(high)+'.'));
+   details.append(el('p','','A gravação contém voz e viola juntas. O detector encontra a nota dominante do áudio, que pode ser da viola, da voz ou de um harmônico. Portanto, estes dados ainda NÃO medem a afinação da voz em relação ao instrumento.'));
+   const box=el('div','v435-tone');
+   box.append(el('strong','','Sugestão de tom — teste de conforto'));
+   box.append(el('p','','A faixa detectada, sozinha, não revela se você está cantando com esforço. Informe como se sentiu nos trechos mais difíceis:'));
+   const buttons=el('div','v435-tone-buttons');
+   const result=el('p','v435-tone-result','');
+   function suggest(change,label){
+     result.textContent=label;
+     if(change===0)return;
+     const action=btn('Abrir música e ajustar '+(change<0?'−':'+' )+Math.abs(change)+' semitom'+(Math.abs(change)>1?'s':''),()=>{
+       const target=document.getElementById('v416HistoryBack')||document.querySelector('#v416HistoryPage button');
+       const song=document.querySelector('#rsong');
+       const id=item.songId;
+       if(song&&id) song.value=id;
+       target?.click();
+       alert('Sugestão de teste: '+(change<0?'abaixe ':'suba ')+Math.abs(change)+' semitom'+(Math.abs(change)>1?'s':'')+' nas cifras da música. O tom não foi alterado automaticamente.');
+     },'v435-adjust');
+     result.append(document.createElement('br'),action);
+   }
+   buttons.append(
+     btn('Muito agudo',()=>suggest(-2,'Experimente baixar 2 semitons e grave novamente. É uma sugestão baseada no seu relato, não uma medição automática do melhor tom.')),
+     btn('Muito grave',()=>suggest(2,'Experimente subir 2 semitons e grave novamente. É uma sugestão baseada no seu relato, não uma medição automática do melhor tom.')),
+     btn('Confortável',()=>suggest(0,'Mantenha o tom atual e compare com outros ensaios.'))
+   );
+   box.append(buttons,result);details.append(box);
+   if(fraction<.35)details.append(el('p','','Atenção: muitas partes não apresentaram nota estável. O acompanhamento pode interferir na medição.'));
+ }catch(e){status.textContent='Não foi possível analisar este áudio: '+e.message}
+ finally{try{await ctx?.close()}catch(e){}}
+ })();
+}
 function card(item,latest){const c=el('div','recording-item v434-card');const heading=el('div','v434-heading');heading.append(el('strong','',latest?'Última gravação':item.songTitle||'Ensaio'));if(latest)heading.append(el('span','v434-song',item.songTitle||'Ensaio'));c.append(heading);const audio=audioFor(item);c.append(audio);const actions=el('div','recording-actions v434-actions');const output=el('div','v434-analysis');output.hidden=true;
-actions.append(btn('▶ Ouvir',()=>{if(audio.paused){document.querySelectorAll('#recordingsList audio').forEach(a=>{if(a!==audio)a.pause()});audio.play().catch(()=>{});}else audio.pause()},'v434-listen'));
-actions.append(btn('✦ Analisar IA',()=>showAnalysis(item,output),'v434-analyze'));
+actions.append(btn('✦ Analisar áudio',()=>showAnalysis(item,output),'v434-analyze'));
 actions.append(btn('↓ Salvar',()=>download(item.blob,'ensaio-'+new Date(item.created).toISOString().replace(/[:.]/g,'-')+(item.blob.type.includes('mp4')?'.m4a':'.webm')),'v434-save'));
 actions.append(btn('Excluir',async()=>{if(!confirm('Excluir definitivamente esta gravação deste aparelho?'))return;try{await del(item.id);await refresh()}catch(e){alert('Erro ao excluir: '+e.message)}},'v434-delete'));
 c.append(actions,output);return c}
@@ -1126,7 +1203,7 @@ window.addEventListener('pagehide',stopLoop);
 </script>
 <script id="v429-fullscreen-nav-reset">document.querySelectorAll('.navigation .navitem').forEach(b=>b.addEventListener('click',()=>{document.body.classList.remove('r38-expanded');const full=document.getElementById('r38Full');if(full)full.textContent='⛶ Tela'}));</script>
 <style id="v431-rehearsal-matched-viewer">
-/* v4.34: same command hierarchy as the Repertorio reader, compact on mobile. */
+/* v4.35: same command hierarchy as the Repertorio reader, compact on mobile. */
 #v3rehearsal .rehearsal-toolbar{gap:7px!important;padding:11px!important}
 #v3rehearsal .r38-heading{margin:0!important}
 #v3rehearsal #rsong{margin:0!important;min-height:42px!important}
@@ -1244,4 +1321,13 @@ html body #v3rehearsal #v427ScrollPanel label input{min-width:0!important;flex:1
 #v416HistoryPage .v434-older{border:1px solid #4c3a65;border-radius:12px;padding:10px}
 #v416HistoryPage .v434-older summary{cursor:pointer;font-weight:650;font-size:13px}
 #v416HistoryPage .v434-old-list{display:grid;gap:9px;margin-top:10px}
+</style><style id="v435-compact">
+#v416HistoryPage .v434-actions{grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:5px!important}
+#v416HistoryPage .v434-actions button{font-size:11px!important;padding:8px 3px!important}
+#v416HistoryPage .v434-card{gap:7px!important;padding:10px!important}
+#v416HistoryPage .v435-tone{margin-top:9px;border-top:1px solid #59466d;padding-top:9px}
+#v416HistoryPage .v435-tone-buttons{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px;margin:8px 0}
+#v416HistoryPage .v435-tone-buttons button{padding:7px 3px;font-size:11px;min-width:0}
+#v416HistoryPage .v435-tone-result{color:#d7c2f2}
+#v416HistoryPage .v435-adjust{display:block;margin-top:8px;font-size:11px}
 </style></body></html>
