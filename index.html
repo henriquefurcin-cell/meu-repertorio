@@ -1,4 +1,4 @@
-<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#0b0b1b"><title>Meu Repertório</title><style>
+<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#0b0b1b"><title>Meu Repertório v4.38</title><style>
 :root{font-family:system-ui,-apple-system,Arial,sans-serif;color:#f4f6fa;background:#0d1420}*{box-sizing:border-box}body{margin:0}button,input,textarea{font:inherit}button{cursor:pointer;border:0;border-radius:10px;padding:10px 13px;background:#26364d;color:#fff}button.primary{background:#1d9b77}button.danger{background:#743c44}button:disabled{opacity:.4}header{position:sticky;top:0;background:#121d2e;z-index:3;padding:12px 15px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #2b3a4e}h1{font-size:19px;margin:0}main{max-width:900px;margin:auto;padding:14px}.toolbar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:12px 0}.panel{background:#172438;border:1px solid #2d3b50;border-radius:14px;padding:13px;margin-bottom:12px}input,textarea{width:100%;background:#0e1827;border:1px solid #425269;border-radius:9px;padding:12px;color:white}textarea{min-height:250px;resize:vertical;font-family:ui-monospace,Consolas,monospace;line-height:1.7}.muted{color:#aab8cb;font-size:13px}.songrow{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:11px 2px;border-bottom:1px solid #2b3a4e}.songrow:last-child{border:0}.songrow button{text-align:left;flex:1}.hidden{display:none!important}.reader{padding:12px 2px 65vh}.reader-title{text-align:center;margin:10px 0 20px}.reader-title h2{margin:0 0 5px}.lyrics{font-family:ui-monospace,Consolas,monospace;white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.65;font-size:19px;tab-size:4}.chord{color:#64e7b7;font-weight:800}.controls{position:sticky;top:53px;z-index:2;background:#172438;border-radius:12px;padding:10px;border:1px solid #33435a}.controlrow{display:flex;align-items:center;justify-content:space-between;gap:6px;flex-wrap:wrap}.controlrow button{min-width:38px}.pill{background:#0e1827;padding:8px 12px;border-radius:9px}label{display:block;margin:12px 0 6px}.speed{width:130px;accent-color:#1d9b77}.small{font-size:13px}.hint{padding:12px;background:#102b2a;border-radius:10px;color:#b9eadc}body.presentation header,body.presentation .reader-title .muted{display:none}body.presentation .controls{top:0}body.presentation main{max-width:1100px}.filebutton{display:inline-flex;align-items:center;background:#26364d;border-radius:10px;padding:10px 13px;cursor:pointer}.filebutton input{display:none}@media(min-width:650px){main{padding:22px}.lyrics{padding:0 20px}}
 
 :root{background:#101114;color:#f5f3ef}header,.controls{background:#191b20;border-color:#383b42}.panel{background:#191b20;border-color:#34363d}button,.filebutton{background:#30333a}button.primary{background:#f4b942;color:#171717;font-weight:700}.chord{color:#ffc04c}.hint{background:#25231d;color:#e9d7ae}input,textarea,select,.pill{background:#111216;color:#fff;border:1px solid #41434a}select{font:inherit;padding:10px;border-radius:9px;max-width:100%}.songrow button{flex:0 0 auto}.songrow button:first-child{flex:1}.speed{accent-color:#ffc04c}.reader{padding-bottom:35vh}.controlrow{justify-content:flex-start}.controls{top:0}header{position:relative}.lyrics{overflow-x:auto;white-space:pre;overflow-wrap:normal}.songrow .fav{color:#ffc04c}.muted{color:#b7bac3}body.presentation .reader-title{margin-top:8px}body.presentation .manage{display:none}button:focus-visible{outline:2px solid #ffc04c} @media(max-width:480px){main{padding:8px}button{padding:9px 10px}.speed{width:90px}.controls{padding:8px}.controlrow{gap:5px}.pill{padding:7px}}
@@ -47,7 +47,7 @@ body.r38-expanded .rehearsal-v38 .r38-reader{min-height:85vh}
   <p class="r-status" id="rehearsalState">Toque diretamente na letra para escolher o verso.</p><p class="r-status" id="recordStatus"></p>
 </div>
 <div class="r38-reader"><div class="r-lyrics" id="rlyrics">Escolha uma música na biblioteca.</div><div class="r-status r38-line-status" id="rlineStatus">Toque em um verso para destacá-lo.</div></div>
-<div class="panel r38-history" id="historyPanel" hidden><div class="line-actions"><strong>Minhas gravações</strong><button id="refreshRecordings" type="button">Atualizar</button></div><p class="r-status">Áudios ficam neste navegador. Exporte gravações importantes para não perdê-las.</p><div id="recordingsList" class="recordings-list"><span class="r-status">Carregando histórico...</span></div></div>
+<div class="panel r38-history" id="historyPanel" hidden><div class="line-actions"><strong>Minhas gravações</strong><button id="v438ImportBtn" type="button">Importar áudio</button><button id="refreshRecordings" type="button">Atualizar</button><input id="v438ImportFile" type="file" accept="audio/*,.webm,.m4a,.mp3,.wav,.ogg" hidden></div><p class="r-status">Áudios ficam neste navegador. Exporte gravações importantes para não perdê-las.</p><div id="recordingsList" class="recordings-list"><span class="r-status">Carregando histórico...</span></div></div>
 </section>
 <section id="v3tuner" class="rehearse-section"><div class="panel"><h2 class="rehearse-title">Afinador cromático</h2><div class="rehearse-sub">Usa o microfone do celular · voz, viola ou violão</div><div class="tuner-note" id="tunerNote">—</div><div class="tuner-detune" id="tunerCents">Aguardando microfone</div><div class="meter"><div class="needle" id="tunerNeedle"></div></div><button id="tunerToggle" class="primary" style="width:100%">🎤 Iniciar afinador</button><p class="r-status" id="tunerState">Disponível com permissão de microfone em uma página HTTPS.</p><div class="info-banner">Afinador cromático para voz e instrumentos. Sem avaliação durante o modo Tocar.</div></div></section>
 <section id="v3menu" class="rehearse-section"><div class="hidden"><button id="exportBtn">Exportar backup</button><input type="file" id="importFile" accept="application/json,.json"></div><div class="panel"><h2 class="rehearse-title">Meu Repertório</h2><div class="menurow"><span>Músicas e cifras</span><button id="menuLibrary">Abrir</button></div><div class="menurow"><span>Exportar backup</span><button id="menuBackup">Exportar</button></div><div class="menurow"><span>Importar backup</span><button id="menuImport">Importar</button></div><div class="menurow"><span>Versão</span><span class="r-status">4.37 · Ensaio padronizado</span></div><div class="menurow"><span>IA Musical</span><span class="r-status">Integração futura</span></div></div></section>
@@ -59,7 +59,7 @@ try{const data=JSON.parse(localStorage.getItem(STORE));songs=Array.isArray(data)
 const oldCount=songs.length;
 songs=songs.filter(item=>!(item&& (String(item.id)==='exemplo'||(/minha viola/i.test(String(item.title||''))&&/exemplo/i.test(String(item.artist||''))))));
 if(songs.length!==oldCount){try{localStorage.setItem(STORE,JSON.stringify(songs))}catch(_){}}
-// v4.37: canonical genre migration; retain every song and its ID.
+// v4.38: canonical genre migration; retain every song and its ID.
 const genreKey=g=>String(g||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').trim().replace(/\s+/g,' ').toLocaleLowerCase('pt-BR');
 const genreNames=new Map();let genreChanged=false;
 for(const item of songs){if(!item)continue;const raw=String(item.genre||'');const key=genreKey(raw);if(!key)continue;
@@ -169,8 +169,8 @@ function btn(label,fn,cls){const b=el('button',cls||'',label);b.type='button';b.
 function audioFor(item){const a=el('audio','v434-audio');a.controls=true;a.preload='metadata';const u=URL.createObjectURL(item.blob);urls.push(u);a.src=u;return a}
 function showAnalysis(item,output){
  output.hidden=false;output.replaceChildren();
- output.append(el('strong','','Análise do ensaio · experimental'));
- const status=el('p','','Comparando áudio original e frequências vocais...');output.append(status);
+ output.append(el('strong','','Análise local do áudio · experimental (não separa voz e violão)'));
+ const status=el('p','','Comparando o áudio original e o áudio filtrado (sem separar instrumentos)...');output.append(status);
  const details=el('div','v435-results');output.append(details);
  const noteNames=['Dó','Dó♯','Ré','Mi♭','Mi','Fá','Fá♯','Sol','Sol♯','Lá','Si♭','Si'];
  const note=m=>noteNames[((Math.round(m)%12)+12)%12];
@@ -233,7 +233,7 @@ function showAnalysis(item,output){
    });
    const measured=Math.ceil(total/step),fraction=stable.length/Math.max(1,measured);
    const dur=Math.round(buf.duration),duration=Math.floor(dur/60)+':'+String(dur%60).padStart(2,'0');
-   status.textContent='Áudio: '+duration+' · Sinal tonal aproveitável: '+Math.round(fraction*100)+'%.';
+   status.textContent='Áudio: '+duration+' · Quadros com sinal tonal estável: '+Math.round(fraction*100)+'% (não é nota de afinação).';
    if(stable.length<10||fraction<.12){
      details.append(el('p','','Não há notas estáveis suficientes para uma avaliação. Grave com a voz mais próxima do celular e o violão mais baixo.'));
      return;
@@ -241,7 +241,7 @@ function showAnalysis(item,output){
    const values=stable.map(x=>x.midi).sort((a,b)=>a-b);
    const percentile=q=>values[Math.min(values.length-1,Math.floor((values.length-1)*q))];
    const low=percentile(.10),high=percentile(.90);
-   details.append(el('p','','Faixa tonal do áudio: aproximadamente '+note(low)+' até '+note(high)+'.'));
+   details.append(el('p','','Faixa de frequências predominantes do áudio misturado: aproximadamente '+note(low)+' até '+note(high)+'.'));
    let matched=0,compared=0;
    if(filtered&&focused.length){
      const tolerance=hop*step/sr*0.55;
@@ -252,7 +252,7 @@ function showAnalysis(item,output){
    }
    if(compared>=10){
      const agreement=Math.round(100*matched/compared);
-     details.append(el('p','','Concordância entre leitura original e áudio filtrado: '+agreement+'%.'));
+     details.append(el('p','','Concordância entre leitura original e filtrada (não é precisão vocal): '+agreement+'%.'));
      details.append(el('p','v436-warning',agreement<55?'As leituras mudaram bastante com o filtro. O acompanhamento provavelmente interfere; não use estas notas para julgar sua afinação.':'As duas leituras foram semelhantes, mas isso não comprova que a nota identificada seja da voz.'));
    }else{
      details.append(el('p','v436-warning','Não foi possível comparar as duas leituras com confiança.'));
@@ -294,7 +294,23 @@ actions.append(btn('Excluir',async()=>{if(!confirm('Excluir definitivamente esta
 c.append(actions,output);return c}
 async function refresh(){const target=$('recordingsList');if(!target)return;urls.forEach(u=>URL.revokeObjectURL(u));urls=[];target.replaceChildren();let entries;try{entries=(await all()).sort((a,b)=>b.created-a.created)}catch(e){target.textContent='Não foi possível abrir as gravações: '+e.message;return}if(!entries.length){target.append(el('p','r-status','Nenhuma gravação salva ainda.'));return}target.append(card(entries[0],true));if(entries.length>1){const details=el('details','v434-older');const summary=el('summary','','Outras gravações ('+(entries.length-1)+')');details.append(summary);const inner=el('div','v434-old-list');entries.slice(1).forEach(x=>inner.append(card(x,false)));details.append(inner);target.append(details)}}
 window.repertorioSaveRecording=async(blob,songId,songTitle)=>{const status=$('recordStatus');if(status)status.textContent='Salvando gravação...';const item={id:'r'+Date.now()+'_'+Math.random().toString(36).slice(2),songId,songTitle,created:Date.now(),blob,rating:null,reference:false};try{await put(item);if(status)status.textContent='Gravação salva. Abra Histórico para ouvir ou analisar.';await refresh()}catch(e){if(status)status.textContent='Falha ao salvar; uma cópia será baixada.';download(blob,'ensaio-reserva-'+Date.now()+(blob.type.includes('mp4')?'.m4a':'.webm'))}};
-$('refreshRecordings')?.addEventListener('click',refresh);refresh();
+$('refreshRecordings')?.addEventListener('click',refresh);
+const importBtn=$('v438ImportBtn'),importFile=$('v438ImportFile');
+importBtn?.addEventListener('click',()=>importFile?.click());
+importFile?.addEventListener('change',async()=>{
+ const file=importFile.files?.[0];if(!file)return;
+ importBtn.disabled=true;importBtn.textContent='Importando...';
+ try{
+   if(file.size>25*1024*1024)throw Error('Arquivo acima de 25 MB.');
+   const supported=/audio\//.test(file.type)||/\.(webm|m4a|mp3|wav|ogg)$/i.test(file.name);
+   if(!supported)throw Error('Selecione um arquivo de áudio.');
+   const title=file.name.replace(/\.[^.]+$/,'').slice(0,100)||'Áudio importado';
+   const item={id:'r'+Date.now()+'_'+Math.random().toString(36).slice(2),songId:null,songTitle:title,created:Date.now(),blob:file,rating:null,reference:false};
+   await put(item);await refresh();
+ }catch(e){alert('Não foi possível importar: '+e.message)}
+ finally{importBtn.disabled=false;importBtn.textContent='Importar áudio';importFile.value=''}
+});
+refresh();
 })();
 </script>
 <style id="voice-follow-style">
@@ -1241,7 +1257,7 @@ window.addEventListener('pagehide',stopLoop);
 </script>
 <script id="v429-fullscreen-nav-reset">document.querySelectorAll('.navigation .navitem').forEach(b=>b.addEventListener('click',()=>{document.body.classList.remove('r38-expanded');const full=document.getElementById('r38Full');if(full)full.textContent='⛶ Tela'}));</script>
 <style id="v431-rehearsal-matched-viewer">
-/* v4.37: same command hierarchy as the Repertorio reader, compact on mobile. */
+/* v4.38: same command hierarchy as the Repertorio reader, compact on mobile. */
 #v3rehearsal .rehearsal-toolbar{gap:7px!important;padding:11px!important}
 #v3rehearsal .r38-heading{margin:0!important}
 #v3rehearsal #rsong{margin:0!important;min-height:42px!important}
@@ -1376,4 +1392,8 @@ html body #v3rehearsal #v427ScrollPanel label input{min-width:0!important;flex:1
 </style><style id="v437">
 #v416HistoryPage .v434-analysis p{margin:6px 0!important}
 #v416HistoryPage .v435-tone-buttons{gap:4px!important}
+</style><style id="v438">
+#v438ImportBtn{font-size:12px!important;padding:7px 9px!important;white-space:nowrap}
+#historyPanel .line-actions{display:flex;gap:6px;align-items:center;flex-wrap:wrap}
+#historyPanel .line-actions strong{margin-right:auto}
 </style></body></html>
