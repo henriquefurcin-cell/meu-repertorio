@@ -1,4 +1,6 @@
-<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#0b0b1b"><title>Meu Repertório v4.39</title><style>
+<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#0b0b1b"><meta name="application-name" content="Meu Repertório"><meta name="description" content="Músicas, cifras, ensaio, gravações e afinador em um só aplicativo.">
+<meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="Meu Repertório">
+<link rel="manifest" href="./manifest.webmanifest?v=4.43"><link rel="icon" type="image/png" sizes="192x192" href="./icons/icon-192.png?v=4.43"><link rel="apple-touch-icon" sizes="180x180" href="./icons/apple-touch-icon.png?v=4.43"><title>Meu Repertório v4.43</title><style>
 :root{font-family:system-ui,-apple-system,Arial,sans-serif;color:#f4f6fa;background:#0d1420}*{box-sizing:border-box}body{margin:0}button,input,textarea{font:inherit}button{cursor:pointer;border:0;border-radius:10px;padding:10px 13px;background:#26364d;color:#fff}button.primary{background:#1d9b77}button.danger{background:#743c44}button:disabled{opacity:.4}header{position:sticky;top:0;background:#121d2e;z-index:3;padding:12px 15px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #2b3a4e}h1{font-size:19px;margin:0}main{max-width:900px;margin:auto;padding:14px}.toolbar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:12px 0}.panel{background:#172438;border:1px solid #2d3b50;border-radius:14px;padding:13px;margin-bottom:12px}input,textarea{width:100%;background:#0e1827;border:1px solid #425269;border-radius:9px;padding:12px;color:white}textarea{min-height:250px;resize:vertical;font-family:ui-monospace,Consolas,monospace;line-height:1.7}.muted{color:#aab8cb;font-size:13px}.songrow{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:11px 2px;border-bottom:1px solid #2b3a4e}.songrow:last-child{border:0}.songrow button{text-align:left;flex:1}.hidden{display:none!important}.reader{padding:12px 2px 65vh}.reader-title{text-align:center;margin:10px 0 20px}.reader-title h2{margin:0 0 5px}.lyrics{font-family:ui-monospace,Consolas,monospace;white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.65;font-size:19px;tab-size:4}.chord{color:#64e7b7;font-weight:800}.controls{position:sticky;top:53px;z-index:2;background:#172438;border-radius:12px;padding:10px;border:1px solid #33435a}.controlrow{display:flex;align-items:center;justify-content:space-between;gap:6px;flex-wrap:wrap}.controlrow button{min-width:38px}.pill{background:#0e1827;padding:8px 12px;border-radius:9px}label{display:block;margin:12px 0 6px}.speed{width:130px;accent-color:#1d9b77}.small{font-size:13px}.hint{padding:12px;background:#102b2a;border-radius:10px;color:#b9eadc}body.presentation header,body.presentation .reader-title .muted{display:none}body.presentation .controls{top:0}body.presentation main{max-width:1100px}.filebutton{display:inline-flex;align-items:center;background:#26364d;border-radius:10px;padding:10px 13px;cursor:pointer}.filebutton input{display:none}@media(min-width:650px){main{padding:22px}.lyrics{padding:0 20px}}
 
 :root{background:#101114;color:#f5f3ef}header,.controls{background:#191b20;border-color:#383b42}.panel{background:#191b20;border-color:#34363d}button,.filebutton{background:#30333a}button.primary{background:#f4b942;color:#171717;font-weight:700}.chord{color:#ffc04c}.hint{background:#25231d;color:#e9d7ae}input,textarea,select,.pill{background:#111216;color:#fff;border:1px solid #41434a}select{font:inherit;padding:10px;border-radius:9px;max-width:100%}.songrow button{flex:0 0 auto}.songrow button:first-child{flex:1}.speed{accent-color:#ffc04c}.reader{padding-bottom:35vh}.controlrow{justify-content:flex-start}.controls{top:0}header{position:relative}.lyrics{overflow-x:auto;white-space:pre;overflow-wrap:normal}.songrow .fav{color:#ffc04c}.muted{color:#b7bac3}body.presentation .reader-title{margin-top:8px}body.presentation .manage{display:none}button:focus-visible{outline:2px solid #ffc04c} @media(max-width:480px){main{padding:8px}button{padding:9px 10px}.speed{width:90px}.controls{padding:8px}.controlrow{gap:5px}.pill{padding:7px}}
@@ -60,7 +62,7 @@ body.r38-expanded .rehearsal-v38 .r38-reader{min-height:85vh}
 #prevSongBtn,#nextBtn{font-size:clamp(10px,2.7vw,13px)!important;padding:8px 5px!important;white-space:nowrap!important;min-width:0!important}
 @media(max-width:470px){.v39-ready button{min-width:0}.v39-ready .v39-actions button{padding-left:5px!important;padding-right:5px!important}}
 .v442-advice{border-left:3px solid #a88cdd;padding:9px 10px;background:#251c37;border-radius:7px;line-height:1.5}
-</style></head><body><header><h1>♫ Meu Repertório <small style="font-size:11px;color:#aab8cb">4.40</small></h1><button id="homeBtn">☰ Biblioteca</button></header><main>
+</style></head><body><header><h1>♫ Meu Repertório <small id="mrAppVersion" style="font-size:11px;color:#aab8cb">4.43</small></h1><button id="homeBtn">☰ Biblioteca</button></header><main>
 <section id="library"><div class="panel"><div class="toolbar"><button class="primary" id="newBtn">＋ Nova música</button></div><input id="search" placeholder="Pesquisar música ou artista..."><div class="toolbar"><select id="filter"><option value="all">Todas</option><option value="fav">Favoritas</option><option value="set">Repertório de apresentação</option></select><select id="sort"><option value="title">Por música</option><option value="artist">Por artista</option><option value="genre">Por gênero</option></select><select id="genreFilter" aria-label="Filtrar gênero"><option value="">Todos os gêneros</option></select></div><details class="v441-help"><summary aria-label="Ajuda sobre músicas" title="Como usar a biblioteca">ⓘ Ajuda</summary><div>☆ Favoritar · ＋ incluir no repertório · ✓ já incluída. No repertório, use ↑ e ↓ para ordenar.<p>As músicas ficam salvas neste navegador. Faça backups regularmente.</p></div></details><div id="songList"></div></div><div class="hint small">Cole uma cifra convencional ou digite acordes entre colchetes: <strong>[E]Minha [A]viola [B7]canta</strong>. A mudança de tom mantém os acordes alinhados com a letra.</div></section>
 <section id="editor" class="hidden"><div class="panel"><h2 id="editorTitle">Nova música</h2><label for="title">Nome da música</label><input id="title" placeholder="Nome da música"><label for="artist">Artista</label><input id="artist" placeholder="Artista (opcional)"><label for="genre">Gênero</label><input id="genre" placeholder="Sertanejo, blues..."><label for="originalKey">Tom original (opcional)</label><select id="originalKey"><option value="">Não informado</option><option>C</option><option>Cm</option><option>C#</option><option>C#m</option><option>Db</option><option>Dbm</option><option>D</option><option>Dm</option><option>D#</option><option>D#m</option><option>Eb</option><option>Ebm</option><option>E</option><option>Em</option><option>F</option><option>Fm</option><option>F#</option><option>F#m</option><option>Gb</option><option>Gbm</option><option>G</option><option>Gm</option><option>G#</option><option>G#m</option><option>Ab</option><option>Abm</option><option>A</option><option>Am</option><option>A#</option><option>A#m</option><option>Bb</option><option>Bbm</option><option>B</option><option>Bm</option></select><label for="content">Letra e cifras</label><textarea id="content" spellcheck="false" placeholder="[E]Minha viola [A]canta\n[B7]Uma canção [E]bonita"></textarea><p class="muted">Use [E], [A], [B7], [F#m], [C/G], [Bb7] etc. Cole cifras convencionais com acordes em linhas separadas ou use colchetes. Ambos os formatos permitem mudar o tom.</p><div class="toolbar"><button class="primary" id="saveBtn">Salvar música</button><button id="cancelBtn">Cancelar</button></div></div></section>
 <section id="viewer" class="hidden"><div class="controls"><div class="controlrow"><button id="backBtn">← Músicas</button><div><button id="downBtn">−</button> <span class="pill" id="keyLabel">Tom original</span> <button id="upBtn">＋</button></div><button id="resetBtn">Tom original</button></div><div class="controlrow" style="margin-top:10px"><button class="primary" id="playBtn">▶ Rolar</button><button id="topBtn">↑ Início</button><label class="small" style="margin:0">Velocidade <input class="speed" id="speed" type="range" min="1" max="10" value="3"></label><span id="speedLabel" class="small">3</span><button id="smallerBtn">A−</button><button id="largerBtn">A＋</button><button id="presentBtn">⛶ Tela</button><button id="wakeBtn">Tela ligada</button><button id="nextBtn">Próxima →</button></div></div><div class="reader"><div class="reader-title"><h2 id="viewTitle"></h2><div class="muted" id="viewArtist"></div></div><div class="lyrics" id="lyrics"></div><div class="toolbar manage" style="margin-top:30px"><button id="editBtn">Editar música</button><button class="danger" id="deleteBtn">Excluir</button></div></div></section>
@@ -79,13 +81,13 @@ body.r38-expanded .rehearsal-v38 .r38-reader{min-height:85vh}
 </section>
 
 <section id="v3tuner" class="rehearse-section"><div class="panel mr40-tuner">
-<div class="mr40-head"><div><h2>Afinador</h2><p class="muted">Leitura estável em tempo real</p></div><span class="mr40-version">v4.42</span></div>
+<div class="mr40-head"><div><h2>Afinador</h2><p class="muted">Leitura estável em tempo real</p></div><span class="mr40-version">v4.43</span></div>
 <div class="mr40-switch" role="group" aria-label="Tipo de afinação"><button type="button" id="mr40Instrument" class="active">♬ Instrumento</button><button type="button" id="mr40Voice">🎙 Voz</button></div>
 <div class="mr40-key" id="mr40KeyBox" hidden><label>Tom da música <select id="mr40Key"></select></label><label>Escala <select id="mr40Scale"><option value="major">Maior</option><option value="minor">Menor natural</option></select></label></div>
 <div class="mr40-scale" id="mr40ScaleNotes" hidden></div>
 <div class="mr40-display"><span id="mr40Label">NOTA DO INSTRUMENTO</span><div class="tuner-note" id="tunerNote">—</div><div class="tuner-detune" id="tunerCents">Aguardando microfone</div><div class="meter"><div class="needle" id="tunerNeedle"></div></div><div class="mr40-hint" id="mr40Hint">Toque uma nota e aguarde a leitura estabilizar.</div></div>
 <button id="tunerToggle" class="primary mr40-toggle">🎤 Iniciar microfone</button><p class="r-status" id="tunerState">Use em ambiente silencioso.</p></div></section>
-<section id="v3menu" class="rehearse-section"><div class="hidden"><button id="exportBtn">Exportar backup</button><input type="file" id="importFile" accept="application/json,.json"></div><div class="panel"><h2 class="rehearse-title">Meu Repertório</h2><div class="menurow"><span>Músicas e cifras</span><button id="menuLibrary">Abrir</button></div><div class="menurow"><span>Exportar backup</span><button id="menuBackup">Exportar</button></div><div class="menurow"><span>Importar backup</span><button id="menuImport">Importar</button></div><div class="menurow"><span>Versão</span><span class="r-status">4.40 · Afinador integrado</span></div><div class="menurow"><span>IA Musical</span><span class="r-status">Integração futura</span></div></div></section>
+<section id="v3menu" class="rehearse-section"><div class="hidden"><button id="exportBtn">Exportar backup</button><input type="file" id="importFile" accept="application/json,.json"></div><div class="panel"><h2 class="rehearse-title">Meu Repertório</h2><div class="menurow"><span>Músicas e cifras</span><button id="menuLibrary">Abrir</button></div><div class="menurow"><span>Exportar backup</span><button id="menuBackup">Exportar</button></div><div class="menurow"><span>Importar backup</span><button id="menuImport">Importar</button></div><div class="menurow"><span>Versão</span><span id="mrMenuVersion" class="r-status">4.43 · Organização e instalação</span></div><div class="menurow"><span>IA Musical</span><span class="r-status">Integração futura</span></div></div></section>
 <nav class="navigation" aria-label="Navegação principal"><button class="navitem active" data-tab="library"><span class="ico">♫</span>Músicas</button><button class="navitem" data-tab="v3rehearsal"><span class="ico">🎙</span>Ensaio</button><button class="navitem" data-tab="v3tuner"><span class="ico">♬</span>Afinador</button><button class="navitem" data-tab="v3menu"><span class="ico">☰</span>Menu</button></nav></main><script>
 (()=>{'use strict';const $=id=>document.getElementById(id),STORE='meu_repertorio_v1';let songs=[],current=null,editing=null,shift=0,playing=false,lastFrame=0,raf=0,fontSize=19;const NOTES=['C','C#','D','D#','E','F','F#','G','G#','A','A#','B'],FLAT=['C','Db','D','Eb','E','F','Gb','G','Ab','A','Bb','B'];
 const example={id:'exemplo',title:'Minha Viola (exemplo)',artist:'Exemplo para aprender o aplicativo',content:'[E]Minha viola [A]canta\n[B7]Uma canção [E]bonita\n\n[E]Pelas estradas [A]da vida\n[B7]A música me [E]visita\n\n[Refrão]\n[A]Eu vou tocando [E]assim\n[B7]Com a viola perto de [E]mim'};
@@ -704,7 +706,7 @@ key.append($('downBtn'),$('keyLabel'),$('upBtn'));
 top.append(title,key);
 modes.append($('voiceAuto'),$('voiceListen'));
 run.append($('v37Start').parentElement,$('topBtn'));
-const prevSongButton=document.createElement('button');prevSongButton.id='prevSongBtn';prevSongButton.type='button';prevSongButton.textContent='← Anterior';prevSongButton.title='Música anterior na sequência';prevSongButton.addEventListener('click',()=>{if(!window.mrSongNav?.move(-1))alert('Início da sequência.');});actions.append($('presentBtn'),$('wakeBtn'),$('smallerBtn'),$('largerBtn'),prevSongButton,$('nextBtn'));
+const prevSongButton=document.createElement('button');prevSongButton.id='prevSongBtn';prevSongButton.type='button';prevSongButton.textContent='‹ Anterior';prevSongButton.title='Música anterior na sequência';prevSongButton.setAttribute('aria-label','Música anterior');prevSongButton.addEventListener('click',()=>{if(!window.mrSongNav?.move(-1))alert('Início da sequência.');});$('nextBtn').textContent='Próxima ›';$('nextBtn').setAttribute('aria-label','Próxima música');$('nextBtn').title='Próxima música na sequência';actions.append($('presentBtn'),$('wakeBtn'),$('smallerBtn'),$('largerBtn'),prevSongButton,$('nextBtn'));
 panel.prepend(top,run,actions,modes);
 panel.classList.add('v39-ready');
 $('topBtn').textContent='↶ Início';
@@ -1477,4 +1479,61 @@ html body #v3rehearsal #v427ScrollPanel label input{min-width:0!important;flex:1
 #v438ImportBtn{font-size:12px!important;padding:7px 9px!important;white-space:nowrap}
 #historyPanel .line-actions{display:flex;gap:6px;align-items:center;flex-wrap:wrap}
 #historyPanel .line-actions strong{margin-right:auto}
-</style></body></html>
+</style>
+<style id="v443-standardize">
+/* v4.43: equal treatment of previous/next; all six controls remain on a single row. */
+#viewer .controls.v39-ready .v39-actions {
+ display:grid!important; grid-template-columns:minmax(0,.77fr) minmax(0,1.28fr) minmax(0,.57fr) minmax(0,.57fr) minmax(0,1.12fr) minmax(0,1.12fr)!important;
+ width:100%!important;gap:4px!important;flex-wrap:nowrap!important;align-items:stretch!important;justify-content:stretch!important;
+}
+#viewer .controls.v39-ready .v39-actions > button {
+ min-width:0!important;max-width:100%!important;width:100%!important;box-sizing:border-box!important;
+ margin:0!important;padding:6px 2px!important;min-height:36px!important;height:36px!important;
+ font-size:clamp(9px,2.65vw,12px)!important;font-weight:500!important;line-height:1.1!important;
+ border:1px solid #504065!important;border-radius:10px!important;
+ background:#241d36!important;color:#f0e9fa!important;white-space:nowrap!important;overflow:hidden!important;
+ text-overflow:clip!important;display:inline-flex!important;align-items:center!important;justify-content:center!important;
+}
+#viewer .controls.v39-ready .v39-actions > #prevSongBtn,
+#viewer .controls.v39-ready .v39-actions > #nextBtn {
+ background:linear-gradient(140deg,#35224e,#412960)!important;
+ border:1px solid #76549f!important;color:#f8f0ff!important;font-weight:650!important;
+}
+#viewer .controls.v39-ready .v39-actions > #wakeBtn.v40-on {background:#52307f!important;border-color:#a87aeb!important}
+@media(max-width:355px){
+ #viewer .controls.v39-ready .v39-actions{gap:3px!important;grid-template-columns:minmax(0,.7fr) minmax(0,1.17fr) minmax(0,.55fr) minmax(0,.55fr) minmax(0,1fr) minmax(0,1fr)!important}
+ #viewer .controls.v39-ready .v39-actions > button{font-size:9px!important;letter-spacing:-.3px!important;padding:4px 1px!important}
+ #viewer .controls.v39-ready .v39-actions > #prevSongBtn,#viewer .controls.v39-ready .v39-actions > #nextBtn{font-size:0!important}
+ #viewer .controls.v39-ready .v39-actions > #prevSongBtn::after{content:'‹ Ant.';font-size:10px}
+ #viewer .controls.v39-ready .v39-actions > #nextBtn::after{content:'Próx. ›';font-size:10px}
+}
+/* Consistent touch targets and button border radius elsewhere, without altering functional placement. */
+.navigation{gap:5px!important}
+.navigation .navitem{min-width:0!important;border-radius:14px!important}
+#library .songrow{align-items:center!important}
+#library .songrow button{min-width:0!important}
+#v3tuner .mr40-switch button{min-width:0!important}
+#v3menu .menurow{min-height:45px;gap:10px}
+#v3menu .menurow span.r-status{font-size:12px!important;text-align:right}
+#historyPanel>.line-actions{display:grid!important;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:7px!important;align-items:center!important}
+#historyPanel>.line-actions strong{grid-column:1/-1}
+#historyPanel>.line-actions button{width:100%!important;min-width:0!important;margin:0!important}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto!important}*{animation-duration:.01ms!important;transition-duration:.01ms!important}}
+</style>
+<script id="v443-system">
+(()=>{'use strict';
+ const VERSION='4.43';
+ // Keep every visible version label aligned to the actual build.
+ const header=document.getElementById('mrAppVersion');if(header)header.textContent=VERSION;
+ const menu=document.getElementById('mrMenuVersion');if(menu)menu.textContent=VERSION+' · Aplicativo instalável';
+ const tuner=document.querySelector('#v3tuner .mr40-version');if(tuner)tuner.textContent='v'+VERSION;
+ const previous=document.getElementById('prevSongBtn'),next=document.getElementById('nextBtn');
+ if(previous){previous.setAttribute('aria-label','Música anterior');previous.title='Voltar à música anterior';}
+ if(next){next.setAttribute('aria-label','Próxima música');next.title='Ir à próxima música';}
+ // Never delete localStorage, IndexedDB or recorded audio when upgrading.
+ if('serviceWorker' in navigator && (location.protocol==='https:'||location.hostname==='localhost')){
+   window.addEventListener('load',()=>{navigator.serviceWorker.register('./sw.js?v='+VERSION,{scope:'./'}).catch(err=>console.info('Instalação offline indisponível:',err.message));},{once:true});
+ }
+})();
+</script>
+</body></html>

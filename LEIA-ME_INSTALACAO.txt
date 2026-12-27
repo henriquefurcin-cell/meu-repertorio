@@ -1,0 +1,33 @@
+MEU REPERTÓRIO v4.43 — INSTALAÇÃO NO GITHUB
+
+O arquivo ZIP contém 1 pasta icons/ e 3 arquivos na raiz:
+  index.html
+  manifest.webmanifest
+  sw.js
+  icons/icon-192.png
+  icons/icon-512.png
+  icons/icon-maskable-512.png
+  icons/apple-touch-icon.png
+  icons/favicon-64.png
+
+ATUALIZAR O SITE:
+1. Faça o download e extraia o ZIP.
+2. No GitHub (henriquefurcin-cell/meu-repertorio), use Add file > Upload files.
+3. Envie o index.html, manifest.webmanifest, sw.js e a pasta icons/ mantendo os caminhos.
+   Se o GitHub não aceitar uma pasta, crie icons/ e envie os PNG dentro dela.
+4. Confirme as alterações (Commit changes) na branch usada pelo GitHub Pages.
+5. Abra https://henriquefurcin-cell.github.io/meu-repertorio/ e atualize a página.
+   Confirme o número 4.43 no topo, Menu e Afinador.
+
+INSTALAR NO ANDROID / CHROME:
+1. Abra a URL HTTPS acima no Chrome.
+2. Menu ⋮ > Adicionar à tela inicial > Instalar (ou Instalar aplicativo).
+3. O ícone roxo com livro e nota aparecerá na tela inicial.
+
+IMPORTANTE: Música e gravações ficam no armazenamento do navegador/aplicativo.
+Antes de limpar dados, desinstalar ou migrar navegador, exporte backups e salve
+as gravações importantes. Uma instalação PWA pode ter armazenamento separado.
+Esta versão não apaga nem migra gravações ou músicas automaticamente.
+
+TESTE: anexar uma cifra, navegar Anterior/Próxima, Ensaio com voz, histórico,
+reprodução, afinador em ambos os modos, importação e exportação.
