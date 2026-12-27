@@ -34,8 +34,28 @@ body.r38-expanded .rehearsal-v38 .r38-reader{min-height:85vh}
 @media(max-width:420px){#v3rehearsal #v427ScrollPanel{grid-template-columns:auto minmax(0,1fr)!important}#v3rehearsal #v427ScrollPanel label{grid-column:2!important}#v3rehearsal #v427ScrollPanel .v430-run{grid-column:1!important}}
 </style><style id="mr40-style">
 .mr40-tuner{padding:15px!important}.mr40-head{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:12px}.mr40-head h2{margin:0!important;font-size:21px}.mr40-head p{margin:3px 0 0;font-size:12px}.mr40-version{font-size:11px;color:#a89bc5}.mr40-switch{display:grid;grid-template-columns:1fr 1fr;gap:5px;padding:4px;background:#100f21;border-radius:13px;margin-bottom:13px}.mr40-switch button{border:0!important;background:transparent!important;color:#aaa3bd!important;border-radius:10px!important;font-size:13px!important;padding:11px 6px!important}.mr40-switch button.active{background:linear-gradient(135deg,#5e3299,#813dc0)!important;color:white!important;box-shadow:0 2px 9px #0005}.mr40-key{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:10px}.mr40-key label{font-size:12px;color:#b9b1ca}.mr40-key select{width:100%;margin-top:5px;min-width:0;font-size:13px!important;padding:9px 6px!important}.mr40-scale{display:flex;flex-wrap:wrap;gap:5px;margin:5px 0 13px}.mr40-scale span{padding:6px 9px;border-radius:9px;background:#24243d;border:1px solid #39334f;font-size:12px;color:#d8d2e6}.mr40-display{background:#111b2b;border:1px solid #2e3951;border-radius:18px;padding:17px 12px 12px;text-align:center}.mr40-display #mr40Label{color:#a7aec1;font-size:11px;letter-spacing:.08em}.mr40-display .tuner-note{font-size:clamp(48px,14vw,74px)!important;margin:10px 0 0!important;line-height:1.15!important}.mr40-display .tuner-detune{font-size:14px!important;margin:8px 0 14px!important}.mr40-display .meter{margin:14px auto 10px!important;max-width:100%}.mr40-hint{font-size:12px;color:#b5bdd0;min-height:18px}.mr40-toggle{width:100%;margin-top:13px!important;padding:13px!important}.mr40-tuner .r-status{font-size:12px!important;margin:8px 0 0!important}.navigation{display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:7px!important}.navigation .navitem{min-width:0!important;width:100%!important;padding:10px 3px!important;font-size:12px!important;white-space:nowrap!important}.navigation .navitem .ico{font-size:23px!important}
+</style><style id="v441-style">
+/* Respeitar o atributo hidden: display:grid/flex da versão anterior o sobrepunha. */
+#mr40KeyBox[hidden],#mr40ScaleNotes[hidden]{display:none!important}
+#library .v441-help{margin:5px 0 10px;text-align:right;color:#cdb7f1;font-size:12px}
+#library .v441-help summary{cursor:pointer;display:inline-flex;align-items:center;justify-content:center;list-style:none;border:1px solid #57416f;border-radius:24px;padding:5px 11px;background:#261b39;color:#e0c8ff}
+#library .v441-help summary::-webkit-details-marker{display:none}
+#library .v441-help>div{text-align:left;margin-top:8px;padding:10px;border:1px solid #4a3a62;border-radius:10px;background:#1c1830;color:#c7bfd8;line-height:1.5}
+#library .v441-help p{margin:6px 0 0}
+#library .songrow{padding:7px 9px!important;margin:0 0 6px!important;gap:6px!important;border:1px solid #33304b!important;border-radius:12px!important;background:#191c2e!important;min-height:66px!important}
+#library .songrow>button:first-child{min-width:0!important;overflow:hidden!important;text-overflow:ellipsis!important;padding:2px 3px!important;background:transparent!important;text-align:left!important;line-height:1.2!important;font-size:14px!important}
+#library .songrow>button:first-child .muted{font-size:11px!important;white-space:nowrap!important;overflow:hidden!important;text-overflow:ellipsis!important;margin-top:3px!important}
+#library .songrow .v44-genre{font-size:10px!important;padding:1px 5px!important;margin-top:3px!important;display:inline-block!important}
+#library .songrow>button:not(:first-child){flex:0 0 auto!important;min-width:32px!important;width:32px!important;height:35px!important;padding:4px!important;border-radius:9px!important;font-size:19px!important}
+#library .songrow>button[data-act="up"],#library .songrow>button[data-act="down"]{width:27px!important;min-width:27px!important;font-size:14px!important}
+#v416HistoryPage .v441-summary{border:1px solid #55426f;border-radius:11px;background:#19172b;padding:9px;margin-top:9px}
+#v416HistoryPage .v441-summary strong{color:#e7d4ff}
+#v416HistoryPage .v441-summary p{margin:4px 0!important}
+#v416HistoryPage .v441-technical{margin-top:9px}
+#v416HistoryPage .v441-technical summary{cursor:pointer;color:#cbb5e9;font-size:12px}
+@media(max-width:380px){#library .songrow{padding:6px!important}#library .songrow>button:not(:first-child){width:29px!important;min-width:29px!important}}
 </style></head><body><header><h1>♫ Meu Repertório <small style="font-size:11px;color:#aab8cb">4.40</small></h1><button id="homeBtn">☰ Biblioteca</button></header><main>
-<section id="library"><div class="panel"><div class="toolbar"><button class="primary" id="newBtn">＋ Nova música</button></div><input id="search" placeholder="Pesquisar música ou artista..."><div class="toolbar"><select id="filter"><option value="all">Todas</option><option value="fav">Favoritas</option><option value="set">Repertório de apresentação</option></select><select id="sort"><option value="title">Por música</option><option value="artist">Por artista</option><option value="genre">Por gênero</option></select><select id="genreFilter" aria-label="Filtrar gênero"><option value="">Todos os gêneros</option></select></div><p class="muted">★ Favoritar · ＋ incluir no repertório. Use ↑ e ↓ para organizar a sequência.</p><p class="muted">Suas músicas ficam salvas neste navegador. Faça backups regularmente.</p><div id="songList"></div></div><div class="hint small">Cole uma cifra convencional ou digite acordes entre colchetes: <strong>[E]Minha [A]viola [B7]canta</strong>. A mudança de tom mantém os acordes alinhados com a letra.</div></section>
+<section id="library"><div class="panel"><div class="toolbar"><button class="primary" id="newBtn">＋ Nova música</button></div><input id="search" placeholder="Pesquisar música ou artista..."><div class="toolbar"><select id="filter"><option value="all">Todas</option><option value="fav">Favoritas</option><option value="set">Repertório de apresentação</option></select><select id="sort"><option value="title">Por música</option><option value="artist">Por artista</option><option value="genre">Por gênero</option></select><select id="genreFilter" aria-label="Filtrar gênero"><option value="">Todos os gêneros</option></select></div><details class="v441-help"><summary aria-label="Ajuda sobre músicas" title="Como usar a biblioteca">ⓘ Ajuda</summary><div>☆ Favoritar · ＋ incluir no repertório · ✓ já incluída. No repertório, use ↑ e ↓ para ordenar.<p>As músicas ficam salvas neste navegador. Faça backups regularmente.</p></div></details><div id="songList"></div></div><div class="hint small">Cole uma cifra convencional ou digite acordes entre colchetes: <strong>[E]Minha [A]viola [B7]canta</strong>. A mudança de tom mantém os acordes alinhados com a letra.</div></section>
 <section id="editor" class="hidden"><div class="panel"><h2 id="editorTitle">Nova música</h2><label for="title">Nome da música</label><input id="title" placeholder="Nome da música"><label for="artist">Artista</label><input id="artist" placeholder="Artista (opcional)"><label for="genre">Gênero</label><input id="genre" placeholder="Sertanejo, blues..."><label for="originalKey">Tom original (opcional)</label><select id="originalKey"><option value="">Não informado</option><option>C</option><option>Cm</option><option>C#</option><option>C#m</option><option>Db</option><option>Dbm</option><option>D</option><option>Dm</option><option>D#</option><option>D#m</option><option>Eb</option><option>Ebm</option><option>E</option><option>Em</option><option>F</option><option>Fm</option><option>F#</option><option>F#m</option><option>Gb</option><option>Gbm</option><option>G</option><option>Gm</option><option>G#</option><option>G#m</option><option>Ab</option><option>Abm</option><option>A</option><option>Am</option><option>A#</option><option>A#m</option><option>Bb</option><option>Bbm</option><option>B</option><option>Bm</option></select><label for="content">Letra e cifras</label><textarea id="content" spellcheck="false" placeholder="[E]Minha viola [A]canta\n[B7]Uma canção [E]bonita"></textarea><p class="muted">Use [E], [A], [B7], [F#m], [C/G], [Bb7] etc. Cole cifras convencionais com acordes em linhas separadas ou use colchetes. Ambos os formatos permitem mudar o tom.</p><div class="toolbar"><button class="primary" id="saveBtn">Salvar música</button><button id="cancelBtn">Cancelar</button></div></div></section>
 <section id="viewer" class="hidden"><div class="controls"><div class="controlrow"><button id="backBtn">← Músicas</button><div><button id="downBtn">−</button> <span class="pill" id="keyLabel">Tom original</span> <button id="upBtn">＋</button></div><button id="resetBtn">Tom original</button></div><div class="controlrow" style="margin-top:10px"><button class="primary" id="playBtn">▶ Rolar</button><button id="topBtn">↑ Início</button><label class="small" style="margin:0">Velocidade <input class="speed" id="speed" type="range" min="1" max="10" value="3"></label><span id="speedLabel" class="small">3</span><button id="smallerBtn">A−</button><button id="largerBtn">A＋</button><button id="presentBtn">⛶ Tela</button><button id="wakeBtn">Tela ligada</button><button id="nextBtn">Próxima →</button></div></div><div class="reader"><div class="reader-title"><h2 id="viewTitle"></h2><div class="muted" id="viewArtist"></div></div><div class="lyrics" id="lyrics"></div><div class="toolbar manage" style="margin-top:30px"><button id="editBtn">Editar música</button><button class="danger" id="deleteBtn">Excluir</button></div></div></section>
 <section id="v3rehearsal" class="rehearse-section rehearsal-v38">
@@ -53,7 +73,7 @@ body.r38-expanded .rehearsal-v38 .r38-reader{min-height:85vh}
 </section>
 
 <section id="v3tuner" class="rehearse-section"><div class="panel mr40-tuner">
-<div class="mr40-head"><div><h2>Afinador</h2><p class="muted">Leitura estável em tempo real</p></div><span class="mr40-version">v4.40</span></div>
+<div class="mr40-head"><div><h2>Afinador</h2><p class="muted">Leitura estável em tempo real</p></div><span class="mr40-version">v4.41</span></div>
 <div class="mr40-switch" role="group" aria-label="Tipo de afinação"><button type="button" id="mr40Instrument" class="active">♬ Instrumento</button><button type="button" id="mr40Voice">🎙 Voz</button></div>
 <div class="mr40-key" id="mr40KeyBox" hidden><label>Tom da música <select id="mr40Key"></select></label><label>Escala <select id="mr40Scale"><option value="major">Maior</option><option value="minor">Menor natural</option></select></label></div>
 <div class="mr40-scale" id="mr40ScaleNotes" hidden></div>
@@ -164,7 +184,7 @@ function mr40ScaleNotes(){const offsets=el('mr40Scale').value==='minor'?[0,2,3,5
 function mr40RefreshScale(){el('mr40ScaleNotes').innerHTML=mr40ScaleNotes().map(n=>'<span>'+mr40Names[n]+'</span>').join('')}
 el('mr40Key').onchange=mr40RefreshScale;el('mr40Scale').onchange=mr40RefreshScale;mr40RefreshScale();
 function mr40SetMode(mode){if(tunerStream)stopTuner();mr40Mode=mode;mr40LastMidi=null;el('mr40Instrument').classList.toggle('active',mode==='instrument');el('mr40Voice').classList.toggle('active',mode==='voice');el('mr40KeyBox').hidden=mode!=='voice';el('mr40ScaleNotes').hidden=mode!=='voice';el('mr40Label').textContent=mode==='voice'?'NOTA CANTADA':'NOTA DO INSTRUMENTO';el('mr40Hint').textContent=mode==='voice'?'Cante a capela. A escala é apenas uma referência.':'Toque uma nota e aguarde a leitura estabilizar.';el('tunerNote').textContent='—';el('tunerCents').textContent='Aguardando microfone';el('tunerNeedle').style.left='50%'}
-el('mr40Instrument').onclick=()=>mr40SetMode('instrument');el('mr40Voice').onclick=()=>mr40SetMode('voice');
+el('mr40Instrument').onclick=()=>mr40SetMode('instrument');el('mr40Voice').onclick=()=>mr40SetMode('voice');mr40SetMode('instrument');
 function stopTuner(){cancelAnimationFrame(tunerRaf);tunerRaf=0;if(tunerSrc)try{tunerSrc.disconnect()}catch{}tunerSrc=null;if(tunerStream)tunerStream.getTracks().forEach(t=>t.stop());tunerStream=null;if(tunerCtx)tunerCtx.close().catch(()=>{});tunerCtx=null;tunerAnalyser=null;mr40LastMidi=null;mr40Candidate=null;mr40CandidateCount=0;el('tunerToggle').textContent='🎤 Iniciar microfone';el('tunerState').textContent='Microfone desligado'}
 function freq(data,sr){let energy=0,mean=0;for(let i=0;i<data.length;i++){energy+=data[i]*data[i];mean+=data[i]}const rms=Math.sqrt(energy/data.length);if(rms<(mr40Mode==='voice'?.016:.012))return null;mean/=data.length;
 const low=Math.max(2,Math.floor(sr/(mr40Mode==='voice'?650:1150))),high=Math.min(Math.floor(sr/(mr40Mode==='voice'?85:65)),Math.floor(data.length*.48));
@@ -275,7 +295,18 @@ function showAnalysis(item,output){
    const values=stable.map(x=>x.midi).sort((a,b)=>a-b);
    const percentile=q=>values[Math.min(values.length-1,Math.floor((values.length-1)*q))];
    const low=percentile(.10),high=percentile(.90);
-   details.append(el('p','','Faixa de frequências predominantes do áudio misturado: aproximadamente '+note(low)+' até '+note(high)+'.'));
+   const noteCounts=new Array(12).fill(0);
+   for(const frame of stable)noteCounts[((Math.round(frame.midi)%12)+12)%12]++;
+   const topNotes=noteCounts.map((count,i)=>({count,i})).filter(x=>x.count>0).sort((a,b)=>b.count-a.count).slice(0,4);
+   const summary=el('div','v441-summary');
+   summary.append(el('strong','','Resumo da gravação'));
+   summary.append(el('p','','Notas predominantes no áudio misturado: '+topNotes.map(x=>note(x.i)+' ('+Math.round(100*x.count/stable.length)+'%)').join(' · ')+'.'));
+   summary.append(el('p','','Trechos com frequência tonal estável: '+Math.round(fraction*100)+'% dos quadros analisados. Isso não mede afinação vocal.'));
+   details.append(summary);
+   const technical=el('details','v441-technical');
+   const technicalLabel=el('summary','','Ver detalhes técnicos da análise');technical.append(technicalLabel);
+   details.append(technical);
+   technical.append(el('p','','Faixa de frequências predominantes do áudio misturado: aproximadamente '+note(low)+' até '+note(high)+'.'));
    let matched=0,compared=0;
    if(filtered&&focused.length){
      const tolerance=hop*step/sr*0.55;
@@ -286,12 +317,12 @@ function showAnalysis(item,output){
    }
    if(compared>=10){
      const agreement=Math.round(100*matched/compared);
-     details.append(el('p','','Concordância entre leitura original e filtrada (não é precisão vocal): '+agreement+'%.'));
-     details.append(el('p','v436-warning',agreement<55?'As leituras mudaram bastante com o filtro. O acompanhamento provavelmente interfere; não use estas notas para julgar sua afinação.':'As duas leituras foram semelhantes, mas isso não comprova que a nota identificada seja da voz.'));
+     technical.append(el('p','','Concordância entre leitura original e filtrada (não é precisão vocal): '+agreement+'%.'));
+     technical.append(el('p','v436-warning',agreement<55?'As leituras mudaram bastante com o filtro. O acompanhamento provavelmente interfere; não use estas notas para julgar sua afinação.':'As duas leituras foram semelhantes, mas isso não comprova que a nota identificada seja da voz.'));
    }else{
-     details.append(el('p','v436-warning','Não foi possível comparar as duas leituras com confiança.'));
+     technical.append(el('p','v436-warning','Não foi possível comparar as duas leituras com confiança.'));
    }
-   details.append(el('p','v436-warning','O filtro destaca parte das frequências vocais, mas não separa voz e violão. Ainda não é possível medir a afinação da voz em relação ao instrumento nem sugerir automaticamente o tom ideal.'));
+   technical.append(el('p','v436-warning','O filtro destaca parte das frequências vocais, mas não separa voz e violão. Ainda não é possível medir a afinação da voz em relação ao instrumento nem sugerir automaticamente o tom ideal.'));
    const box=el('div','v435-tone');
    box.append(el('strong','','Ajuste do tom pelo conforto vocal'));
    box.append(el('p','','Como foi cantar esta música?'));
