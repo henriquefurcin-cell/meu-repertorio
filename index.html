@@ -54,6 +54,12 @@ body.r38-expanded .rehearsal-v38 .r38-reader{min-height:85vh}
 #v416HistoryPage .v441-technical{margin-top:9px}
 #v416HistoryPage .v441-technical summary{cursor:pointer;color:#cbb5e9;font-size:12px}
 @media(max-width:380px){#library .songrow{padding:6px!important}#library .songrow>button:not(:first-child){width:29px!important;min-width:29px!important}}
+</style><style id="v442-style">
+/* Preserve the approved compact reading panel while keeping both song navigation buttons together. */
+.v39-ready .v39-actions{gap:4px!important}
+#prevSongBtn,#nextBtn{font-size:clamp(10px,2.7vw,13px)!important;padding:8px 5px!important;white-space:nowrap!important;min-width:0!important}
+@media(max-width:470px){.v39-ready button{min-width:0}.v39-ready .v39-actions button{padding-left:5px!important;padding-right:5px!important}}
+.v442-advice{border-left:3px solid #a88cdd;padding:9px 10px;background:#251c37;border-radius:7px;line-height:1.5}
 </style></head><body><header><h1>♫ Meu Repertório <small style="font-size:11px;color:#aab8cb">4.40</small></h1><button id="homeBtn">☰ Biblioteca</button></header><main>
 <section id="library"><div class="panel"><div class="toolbar"><button class="primary" id="newBtn">＋ Nova música</button></div><input id="search" placeholder="Pesquisar música ou artista..."><div class="toolbar"><select id="filter"><option value="all">Todas</option><option value="fav">Favoritas</option><option value="set">Repertório de apresentação</option></select><select id="sort"><option value="title">Por música</option><option value="artist">Por artista</option><option value="genre">Por gênero</option></select><select id="genreFilter" aria-label="Filtrar gênero"><option value="">Todos os gêneros</option></select></div><details class="v441-help"><summary aria-label="Ajuda sobre músicas" title="Como usar a biblioteca">ⓘ Ajuda</summary><div>☆ Favoritar · ＋ incluir no repertório · ✓ já incluída. No repertório, use ↑ e ↓ para ordenar.<p>As músicas ficam salvas neste navegador. Faça backups regularmente.</p></div></details><div id="songList"></div></div><div class="hint small">Cole uma cifra convencional ou digite acordes entre colchetes: <strong>[E]Minha [A]viola [B7]canta</strong>. A mudança de tom mantém os acordes alinhados com a letra.</div></section>
 <section id="editor" class="hidden"><div class="panel"><h2 id="editorTitle">Nova música</h2><label for="title">Nome da música</label><input id="title" placeholder="Nome da música"><label for="artist">Artista</label><input id="artist" placeholder="Artista (opcional)"><label for="genre">Gênero</label><input id="genre" placeholder="Sertanejo, blues..."><label for="originalKey">Tom original (opcional)</label><select id="originalKey"><option value="">Não informado</option><option>C</option><option>Cm</option><option>C#</option><option>C#m</option><option>Db</option><option>Dbm</option><option>D</option><option>Dm</option><option>D#</option><option>D#m</option><option>Eb</option><option>Ebm</option><option>E</option><option>Em</option><option>F</option><option>Fm</option><option>F#</option><option>F#m</option><option>Gb</option><option>Gbm</option><option>G</option><option>Gm</option><option>G#</option><option>G#m</option><option>Ab</option><option>Abm</option><option>A</option><option>Am</option><option>A#</option><option>A#m</option><option>Bb</option><option>Bbm</option><option>B</option><option>Bm</option></select><label for="content">Letra e cifras</label><textarea id="content" spellcheck="false" placeholder="[E]Minha viola [A]canta\n[B7]Uma canção [E]bonita"></textarea><p class="muted">Use [E], [A], [B7], [F#m], [C/G], [Bb7] etc. Cole cifras convencionais com acordes em linhas separadas ou use colchetes. Ambos os formatos permitem mudar o tom.</p><div class="toolbar"><button class="primary" id="saveBtn">Salvar música</button><button id="cancelBtn">Cancelar</button></div></div></section>
@@ -73,7 +79,7 @@ body.r38-expanded .rehearsal-v38 .r38-reader{min-height:85vh}
 </section>
 
 <section id="v3tuner" class="rehearse-section"><div class="panel mr40-tuner">
-<div class="mr40-head"><div><h2>Afinador</h2><p class="muted">Leitura estável em tempo real</p></div><span class="mr40-version">v4.41</span></div>
+<div class="mr40-head"><div><h2>Afinador</h2><p class="muted">Leitura estável em tempo real</p></div><span class="mr40-version">v4.42</span></div>
 <div class="mr40-switch" role="group" aria-label="Tipo de afinação"><button type="button" id="mr40Instrument" class="active">♬ Instrumento</button><button type="button" id="mr40Voice">🎙 Voz</button></div>
 <div class="mr40-key" id="mr40KeyBox" hidden><label>Tom da música <select id="mr40Key"></select></label><label>Escala <select id="mr40Scale"><option value="major">Maior</option><option value="minor">Menor natural</option></select></label></div>
 <div class="mr40-scale" id="mr40ScaleNotes" hidden></div>
@@ -252,9 +258,11 @@ function showAnalysis(item,output){
    const AC=window.AudioContext||window.webkitAudioContext;if(!AC)throw Error('Áudio não suportado');
    ctx=new AC();const buf=await ctx.decodeAudioData(await item.blob.arrayBuffer());
    const sr=buf.sampleRate,channels=buf.numberOfChannels,windowSize=4096;
+   const longMix=buf.duration>100;
    // Offline vocal-frequency emphasis is a diagnostic filter, not source separation.
    let filtered=null;
    try{
+     if(longMix)throw Error('Omitir filtro de renderização integral para áudio longo');
      const offline=new OfflineAudioContext(1,buf.length,sr);
      const source=offline.createBufferSource();source.buffer=buf;
      const hp=offline.createBiquadFilter();hp.type='highpass';hp.frequency.value=180;hp.Q.value=.7;
@@ -263,8 +271,8 @@ function showAnalysis(item,output){
      filtered=(await offline.startRendering()).getChannelData(0);
    }catch(e){filtered=null}
 
-   const hop=Math.max(windowSize,Math.floor(sr*.22)),total=Math.floor((buf.length-windowSize)/hop)+1;
-   const step=Math.max(1,Math.ceil(total/500)),found=[],frame=new Float32Array(windowSize);
+   const hop=Math.max(windowSize,Math.floor(sr*(longMix?.36:.22))),total=Math.floor((buf.length-windowSize)/hop)+1;
+   const step=Math.max(1,Math.ceil(total/(longMix?320:500))),found=[],frame=new Float32Array(windowSize);
    const channelData=Array.from({length:channels},(_,i)=>buf.getChannelData(i));
    const focused=[],filteredFrame=new Float32Array(windowSize);
    for(let k=0;k<total;k+=step){
@@ -287,23 +295,30 @@ function showAnalysis(item,output){
    });
    const measured=Math.ceil(total/step),fraction=stable.length/Math.max(1,measured);
    const dur=Math.round(buf.duration),duration=Math.floor(dur/60)+':'+String(dur%60).padStart(2,'0');
-   status.textContent='Áudio: '+duration+' · Quadros com sinal tonal estável: '+Math.round(fraction*100)+'% (não é nota de afinação).';
-   if(stable.length<10||fraction<.12){
-     details.append(el('p','','Não há notas estáveis suficientes para uma avaliação. Grave com a voz mais próxima do celular e o violão mais baixo.'));
-     return;
+   status.textContent='Áudio: '+duration+' · Trechos com nota isolada detectável: '+Math.round(fraction*100)+'% (não mede afinação).';
+   const partial=stable.length<10||fraction<.12;
+   if(partial){
+     const explanation=longMix
+       ?'Áudio longo com possível mistura de instrumentos: o detector encontrou poucos trechos de nota única. Isso não indica desafinação. A análise abaixo é apenas exploratória.'
+       :'Poucos trechos com nota única foram reconhecidos. Isso não indica desafinação; experimente uma gravação mais limpa para comparar.';
+     details.append(el('p','v442-advice',explanation));
+     if(found.length<12){details.append(el('p','','Não há informação tonal suficiente para mostrar notas predominantes com confiança.'));return;}
    }
-   const values=stable.map(x=>x.midi).sort((a,b)=>a-b);
+   const selected=partial?found.filter(x=>x.confidence>=.83):stable;
+   if(selected.length<10){details.append(el('p','','Poucas notas identificadas com confiança suficiente.'));return;}
+   const values=selected.map(x=>x.midi).sort((a,b)=>a-b);
    const percentile=q=>values[Math.min(values.length-1,Math.floor((values.length-1)*q))];
    const low=percentile(.10),high=percentile(.90);
    const noteCounts=new Array(12).fill(0);
-   for(const frame of stable)noteCounts[((Math.round(frame.midi)%12)+12)%12]++;
+   for(const frame of selected)noteCounts[((Math.round(frame.midi)%12)+12)%12]++;
    const topNotes=noteCounts.map((count,i)=>({count,i})).filter(x=>x.count>0).sort((a,b)=>b.count-a.count).slice(0,4);
    const summary=el('div','v441-summary');
-   summary.append(el('strong','','Resumo da gravação'));
-   summary.append(el('p','','Notas predominantes no áudio misturado: '+topNotes.map(x=>note(x.i)+' ('+Math.round(100*x.count/stable.length)+'%)').join(' · ')+'.'));
+   summary.append(el('strong','',partial?'Leitura parcial do áudio':'Resumo da gravação'));
+   summary.append(el('p','',(partial?'Notas candidatas (baixa confiança), áudio misturado: ':'Notas predominantes no áudio misturado: ')+topNotes.map(x=>note(x.i)+' ('+Math.round(100*x.count/selected.length)+'%)').join(' · ')+'.'));
    summary.append(el('p','','Trechos com frequência tonal estável: '+Math.round(fraction*100)+'% dos quadros analisados. Isso não mede afinação vocal.'));
    details.append(summary);
    const technical=el('details','v441-technical');
+   technical.open=false;
    const technicalLabel=el('summary','','Ver detalhes técnicos da análise');technical.append(technicalLabel);
    details.append(technical);
    technical.append(el('p','','Faixa de frequências predominantes do áudio misturado: aproximadamente '+note(low)+' até '+note(high)+'.'));
@@ -323,6 +338,7 @@ function showAnalysis(item,output){
      technical.append(el('p','v436-warning','Não foi possível comparar as duas leituras com confiança.'));
    }
    technical.append(el('p','v436-warning','O filtro destaca parte das frequências vocais, mas não separa voz e violão. Ainda não é possível medir a afinação da voz em relação ao instrumento nem sugerir automaticamente o tom ideal.'));
+   if(longMix)return;
    const box=el('div','v435-tone');
    box.append(el('strong','','Ajuste do tom pelo conforto vocal'));
    box.append(el('p','','Como foi cantar esta música?'));
@@ -347,7 +363,7 @@ function showAnalysis(item,output){
      btn('Confortável',()=>suggest(0,'Mantenha o tom atual e compare com outros ensaios.'))
    );
    box.append(buttons,result);details.append(box);
-   if(fraction<.35)details.append(el('p','','Para melhorar a leitura, deixe o celular mais próximo da boca e o violão um pouco mais baixo.'));
+   if(fraction<.35&&!longMix)details.append(el('p','','Para melhorar a leitura do ensaio, deixe o celular mais próximo da boca e o instrumento um pouco mais baixo.'));
  }catch(e){status.textContent='Não foi possível analisar este áudio: '+e.message}
  finally{try{await ctx?.close()}catch(e){}}
  })();
@@ -573,7 +589,7 @@ catch(e){if(recover){stopVoice('Não foi possível retomar o microfone. Toque em
 window.mrVoice={selectLine:manualSelect,on:()=>active,start:()=>{if(!active)startVoice()},stop:()=>{if(active)stopVoice()},restart:()=>{stopVoice('Preparando nova música...');startVoice()}};
 $('voiceListen').onclick=()=>active?stopVoice():startVoice();$('voiceStop').onclick=()=>stopVoice();$('voiceAuto').onclick=()=>{stopVoice('Modo automático selecionado. Toque em ▶ Rolar para iniciar a rolagem por velocidade.')};
 $('playBtn').addEventListener('click',()=>{if(active)stopVoice('Modo automático selecionado.')});
-for(const id of ['backBtn','homeBtn','nextBtn','editBtn'])$(id)?.addEventListener('click',()=>{if(active)stopVoice()});
+for(const id of ['backBtn','homeBtn','nextBtn','prevSongBtn','editBtn'])$(id)?.addEventListener('click',()=>{if(active)stopVoice()});
 document.querySelectorAll('[data-tab]').forEach(b=>b.addEventListener('click',()=>{if(active)stopVoice()}));
 $('upBtn')?.addEventListener('click',()=>{if(active){buildLines();status('Tom alterado. Acompanhamento reiniciado no começo da letra.')}});
 $('downBtn')?.addEventListener('click',()=>{if(active){buildLines();status('Tom alterado. Acompanhamento reiniciado no começo da letra.')}});
@@ -688,7 +704,7 @@ key.append($('downBtn'),$('keyLabel'),$('upBtn'));
 top.append(title,key);
 modes.append($('voiceAuto'),$('voiceListen'));
 run.append($('v37Start').parentElement,$('topBtn'));
-actions.append($('presentBtn'),$('wakeBtn'),$('smallerBtn'),$('largerBtn'),$('nextBtn'));
+const prevSongButton=document.createElement('button');prevSongButton.id='prevSongBtn';prevSongButton.type='button';prevSongButton.textContent='← Anterior';prevSongButton.title='Música anterior na sequência';prevSongButton.addEventListener('click',()=>{if(!window.mrSongNav?.move(-1))alert('Início da sequência.');});actions.append($('presentBtn'),$('wakeBtn'),$('smallerBtn'),$('largerBtn'),prevSongButton,$('nextBtn'));
 panel.prepend(top,run,actions,modes);
 panel.classList.add('v39-ready');
 $('topBtn').textContent='↶ Início';
