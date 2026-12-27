@@ -32,7 +32,7 @@ body.r38-expanded .rehearsal-v38 .r38-reader{min-height:85vh}
 #v3rehearsal #v427ScrollPanel button{padding:5px 7px!important;font-size:12px!important}
 #v3rehearsal #v427ScrollPanel .v430-run button{white-space:nowrap!important}
 @media(max-width:420px){#v3rehearsal #v427ScrollPanel{grid-template-columns:auto minmax(0,1fr)!important}#v3rehearsal #v427ScrollPanel label{grid-column:2!important}#v3rehearsal #v427ScrollPanel .v430-run{grid-column:1!important}}
-</style></head><body><header><h1>♫ Meu Repertório <small style="font-size:11px;color:#aab8cb">4.33</small></h1><button id="homeBtn">☰ Biblioteca</button></header><main>
+</style></head><body><header><h1>♫ Meu Repertório <small style="font-size:11px;color:#aab8cb">4.34</small></h1><button id="homeBtn">☰ Biblioteca</button></header><main>
 <section id="library"><div class="panel"><div class="toolbar"><button class="primary" id="newBtn">＋ Nova música</button></div><input id="search" placeholder="Pesquisar música ou artista..."><div class="toolbar"><select id="filter"><option value="all">Todas</option><option value="fav">Favoritas</option><option value="set">Repertório de apresentação</option></select><select id="sort"><option value="title">Por música</option><option value="artist">Por artista</option><option value="genre">Por gênero</option></select><select id="genreFilter" aria-label="Filtrar gênero"><option value="">Todos os gêneros</option></select></div><p class="muted">★ Favoritar · ＋ incluir no repertório. Use ↑ e ↓ para organizar a sequência.</p><p class="muted">Suas músicas ficam salvas neste navegador. Faça backups regularmente.</p><div id="songList"></div></div><div class="hint small">Cole uma cifra convencional ou digite acordes entre colchetes: <strong>[E]Minha [A]viola [B7]canta</strong>. A mudança de tom mantém os acordes alinhados com a letra.</div></section>
 <section id="editor" class="hidden"><div class="panel"><h2 id="editorTitle">Nova música</h2><label for="title">Nome da música</label><input id="title" placeholder="Nome da música"><label for="artist">Artista</label><input id="artist" placeholder="Artista (opcional)"><label for="genre">Gênero</label><input id="genre" placeholder="Sertanejo, blues..."><label for="originalKey">Tom original (opcional)</label><select id="originalKey"><option value="">Não informado</option><option>C</option><option>Cm</option><option>C#</option><option>C#m</option><option>Db</option><option>Dbm</option><option>D</option><option>Dm</option><option>D#</option><option>D#m</option><option>Eb</option><option>Ebm</option><option>E</option><option>Em</option><option>F</option><option>Fm</option><option>F#</option><option>F#m</option><option>Gb</option><option>Gbm</option><option>G</option><option>Gm</option><option>G#</option><option>G#m</option><option>Ab</option><option>Abm</option><option>A</option><option>Am</option><option>A#</option><option>A#m</option><option>Bb</option><option>Bbm</option><option>B</option><option>Bm</option></select><label for="content">Letra e cifras</label><textarea id="content" spellcheck="false" placeholder="[E]Minha viola [A]canta\n[B7]Uma canção [E]bonita"></textarea><p class="muted">Use [E], [A], [B7], [F#m], [C/G], [Bb7] etc. Cole cifras convencionais com acordes em linhas separadas ou use colchetes. Ambos os formatos permitem mudar o tom.</p><div class="toolbar"><button class="primary" id="saveBtn">Salvar música</button><button id="cancelBtn">Cancelar</button></div></div></section>
 <section id="viewer" class="hidden"><div class="controls"><div class="controlrow"><button id="backBtn">← Músicas</button><div><button id="downBtn">−</button> <span class="pill" id="keyLabel">Tom original</span> <button id="upBtn">＋</button></div><button id="resetBtn">Tom original</button></div><div class="controlrow" style="margin-top:10px"><button class="primary" id="playBtn">▶ Rolar</button><button id="topBtn">↑ Início</button><label class="small" style="margin:0">Velocidade <input class="speed" id="speed" type="range" min="1" max="10" value="3"></label><span id="speedLabel" class="small">3</span><button id="smallerBtn">A−</button><button id="largerBtn">A＋</button><button id="presentBtn">⛶ Tela</button><button id="wakeBtn">Tela ligada</button><button id="nextBtn">Próxima →</button></div></div><div class="reader"><div class="reader-title"><h2 id="viewTitle"></h2><div class="muted" id="viewArtist"></div></div><div class="lyrics" id="lyrics"></div><div class="toolbar manage" style="margin-top:30px"><button id="editBtn">Editar música</button><button class="danger" id="deleteBtn">Excluir</button></div></div></section>
@@ -47,10 +47,10 @@ body.r38-expanded .rehearsal-v38 .r38-reader{min-height:85vh}
   <p class="r-status" id="rehearsalState">Toque diretamente na letra para escolher o verso.</p><p class="r-status" id="recordStatus"></p>
 </div>
 <div class="r38-reader"><div class="r-lyrics" id="rlyrics">Escolha uma música na biblioteca.</div><div class="r-status r38-line-status" id="rlineStatus">Toque em um verso para destacá-lo.</div></div>
-<div class="panel r38-history" id="historyPanel" hidden><div class="line-actions"><strong>Gravações e referências</strong><button id="refreshRecordings" type="button">Atualizar</button></div><p class="r-status">Áudios ficam neste navegador. Exporte gravações importantes para não perdê-las.</p><div id="recordingsList" class="recordings-list"><span class="r-status">Carregando histórico...</span></div><div class="info-banner">A avaliação automática por IA ainda não está disponível. As avaliações e referências atuais são manuais.</div></div>
+<div class="panel r38-history" id="historyPanel" hidden><div class="line-actions"><strong>Minhas gravações</strong><button id="refreshRecordings" type="button">Atualizar</button></div><p class="r-status">Áudios ficam neste navegador. Exporte gravações importantes para não perdê-las.</p><div id="recordingsList" class="recordings-list"><span class="r-status">Carregando histórico...</span></div></div>
 </section>
 <section id="v3tuner" class="rehearse-section"><div class="panel"><h2 class="rehearse-title">Afinador cromático</h2><div class="rehearse-sub">Usa o microfone do celular · voz, viola ou violão</div><div class="tuner-note" id="tunerNote">—</div><div class="tuner-detune" id="tunerCents">Aguardando microfone</div><div class="meter"><div class="needle" id="tunerNeedle"></div></div><button id="tunerToggle" class="primary" style="width:100%">🎤 Iniciar afinador</button><p class="r-status" id="tunerState">Disponível com permissão de microfone em uma página HTTPS.</p><div class="info-banner">Afinador cromático para voz e instrumentos. Sem avaliação durante o modo Tocar.</div></div></section>
-<section id="v3menu" class="rehearse-section"><div class="hidden"><button id="exportBtn">Exportar backup</button><input type="file" id="importFile" accept="application/json,.json"></div><div class="panel"><h2 class="rehearse-title">Meu Repertório</h2><div class="menurow"><span>Músicas e cifras</span><button id="menuLibrary">Abrir</button></div><div class="menurow"><span>Exportar backup</span><button id="menuBackup">Exportar</button></div><div class="menurow"><span>Importar backup</span><button id="menuImport">Importar</button></div><div class="menurow"><span>Versão</span><span class="r-status">4.33 · Ensaio padronizado</span></div><div class="menurow"><span>IA Musical</span><span class="r-status">Integração futura</span></div></div></section>
+<section id="v3menu" class="rehearse-section"><div class="hidden"><button id="exportBtn">Exportar backup</button><input type="file" id="importFile" accept="application/json,.json"></div><div class="panel"><h2 class="rehearse-title">Meu Repertório</h2><div class="menurow"><span>Músicas e cifras</span><button id="menuLibrary">Abrir</button></div><div class="menurow"><span>Exportar backup</span><button id="menuBackup">Exportar</button></div><div class="menurow"><span>Importar backup</span><button id="menuImport">Importar</button></div><div class="menurow"><span>Versão</span><span class="r-status">4.34 · Ensaio padronizado</span></div><div class="menurow"><span>IA Musical</span><span class="r-status">Integração futura</span></div></div></section>
 <nav class="navigation" aria-label="Navegação principal"><button class="navitem active" data-tab="library"><span class="ico">♫</span>Músicas</button><button class="navitem" data-tab="v3rehearsal"><span class="ico">🎙</span>Ensaio</button><button class="navitem" data-tab="v3tuner"><span class="ico">♬</span>Afinador</button><button class="navitem" data-tab="v3menu"><span class="ico">☰</span>Menu</button></nav></main><script>
 (()=>{'use strict';const $=id=>document.getElementById(id),STORE='meu_repertorio_v1';let songs=[],current=null,editing=null,shift=0,playing=false,lastFrame=0,raf=0,fontSize=19;const NOTES=['C','C#','D','D#','E','F','F#','G','G#','A','A#','B'],FLAT=['C','Db','D','Eb','E','F','Gb','G','Ab','A','Bb','B'];
 const example={id:'exemplo',title:'Minha Viola (exemplo)',artist:'Exemplo para aprender o aplicativo',content:'[E]Minha viola [A]canta\n[B7]Uma canção [E]bonita\n\n[E]Pelas estradas [A]da vida\n[B7]A música me [E]visita\n\n[Refrão]\n[A]Eu vou tocando [E]assim\n[B7]Com a viola perto de [E]mim'};
@@ -59,7 +59,7 @@ try{const data=JSON.parse(localStorage.getItem(STORE));songs=Array.isArray(data)
 const oldCount=songs.length;
 songs=songs.filter(item=>!(item&& (String(item.id)==='exemplo'||(/minha viola/i.test(String(item.title||''))&&/exemplo/i.test(String(item.artist||''))))));
 if(songs.length!==oldCount){try{localStorage.setItem(STORE,JSON.stringify(songs))}catch(_){}}
-// v4.33: canonical genre migration; retain every song and its ID.
+// v4.34: canonical genre migration; retain every song and its ID.
 const genreKey=g=>String(g||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').trim().replace(/\s+/g,' ').toLocaleLowerCase('pt-BR');
 const genreNames=new Map();let genreChanged=false;
 for(const item of songs){if(!item)continue;const raw=String(item.genre||'');const key=genreKey(raw);if(!key)continue;
@@ -159,26 +159,26 @@ renderSongOptions();
 </script><script id="v31history">
 (()=>{'use strict';
 const $=id=>document.getElementById(id),DB='meu_repertorio_gravacoes_v31',TABLE='recordings';
-let dbPromise=null,objectUrls=[];
-function db(){if(!dbPromise)dbPromise=new Promise((resolve,reject)=>{if(!('indexedDB' in window))return reject(Error('Armazenamento não suportado'));const req=indexedDB.open(DB,1);req.onupgradeneeded=()=>{const database=req.result;if(!database.objectStoreNames.contains(TABLE))database.createObjectStore(TABLE,{keyPath:'id'})};req.onsuccess=()=>resolve(req.result);req.onerror=()=>reject(req.error)});return dbPromise}
-async function all(){const d=await db();return new Promise((resolve,reject)=>{const t=d.transaction(TABLE,'readonly'),r=t.objectStore(TABLE).getAll();r.onsuccess=()=>resolve(r.result);r.onerror=()=>reject(r.error)})}
-async function put(x){const d=await db();return new Promise((resolve,reject)=>{const t=d.transaction(TABLE,'readwrite');t.objectStore(TABLE).put(x);t.oncomplete=resolve;t.onerror=()=>reject(t.error)})}
-async function del(id){const d=await db();return new Promise((resolve,reject)=>{const t=d.transaction(TABLE,'readwrite');t.objectStore(TABLE).delete(id);t.oncomplete=resolve;t.onerror=()=>reject(t.error)})}
-function date(d){return new Date(d).toLocaleString('pt-BR')}
-function download(blob,name){const url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(url),60000)}
-function duration(blob){return (blob.size/1024/1024).toFixed(1)+' MB'}
-async function refresh(){const target=$('recordingsList');if(!target)return;for(const u of objectUrls)URL.revokeObjectURL(u);objectUrls=[];target.replaceChildren();let entries;try{entries=(await all()).sort((a,b)=>b.created-a.created)}catch(e){target.textContent='Não foi possível acessar o histórico: '+e.message;return}
-if(!entries.length){target.innerHTML='<p class="r-status">Nenhuma gravação salva ainda.</p>';return}
-for(const item of entries){const card=document.createElement('div');card.className='recording-item';const title=document.createElement('strong');title.textContent=item.songTitle;card.append(title);const sub=document.createElement('div');sub.className='status';sub.textContent=date(item.created)+' · '+duration(item.blob);card.append(sub);
-if(item.reference){const flag=document.createElement('div');flag.className='reference';flag.textContent='✓ Minha referência aprovada';card.append(flag)}
-const audio=document.createElement('audio');audio.controls=true;audio.preload='none';const url=URL.createObjectURL(item.blob);objectUrls.push(url);audio.src=url;card.append(audio);
-const actions=document.createElement('div');actions.className='recording-actions';const add=(label,klass,fn)=>{const b=document.createElement('button');b.textContent=label;b.className=klass||'';b.onclick=fn;actions.append(b)};
-for(const [rating,label,klass] of [['boa','Boa','green'],['media','Média','yellow'],['ruim','Ruim','red']])add(label,klass+(item.rating===rating?' chosen':''),async()=>{item.rating=rating;await put(item);refresh()});
-add(item.reference?'✓ Referência':'Salvar referência',item.reference?'green chosen':'',async()=>{if(!item.reference){if(!confirm('Usar este ensaio como sua referência pessoal para esta música? Isso não é uma avaliação automática por IA.'))return;const peers=await all();for(const p of peers.filter(p=>p.songId===item.songId&&p.reference)){p.reference=false;await put(p)}item.reference=true}else item.reference=false;await put(item);refresh()});
-add('Baixar','',()=>download(item.blob,'ensaio-'+new Date(item.created).toISOString().replace(/[:.]/g,'-')+(item.blob.type.includes('mp4')?'.m4a':'.webm')));
-add('Excluir','danger',async()=>{if(!confirm('Excluir definitivamente esta gravação do histórico local?'))return;await del(item.id);refresh()});card.append(actions);target.append(card)}
-}
-window.repertorioSaveRecording=async(blob,songId,songTitle)=>{const status=$('recordStatus');status.textContent='Salvando gravação no histórico local...';const item={id:'r'+Date.now()+'_'+Math.random().toString(36).slice(2),songId,songTitle,created:Date.now(),blob,rating:null,reference:false};try{await put(item);status.textContent='Gravação salva no histórico deste navegador. Você pode ouvir, classificar ou baixar.';await refresh()}catch(e){status.textContent='Não foi possível salvar no histórico ('+e.message+'). Baixando uma cópia para não perder a gravação.';download(blob,'ensaio-reserva-'+Date.now()+(blob.type.includes('mp4')?'.m4a':'.webm'))}};
+let dbPromise=null,urls=[];
+function db(){if(!dbPromise)dbPromise=new Promise((ok,no)=>{const r=indexedDB.open(DB,1);r.onupgradeneeded=()=>{if(!r.result.objectStoreNames.contains(TABLE))r.result.createObjectStore(TABLE,{keyPath:'id'})};r.onsuccess=()=>ok(r.result);r.onerror=()=>no(r.error)});return dbPromise}
+async function transact(mode,method,arg){const d=await db();return new Promise((ok,no)=>{const t=d.transaction(TABLE,mode),r=t.objectStore(TABLE)[method](arg);r.onsuccess=()=>ok(r.result);r.onerror=()=>no(r.error);t.onerror=()=>no(t.error)})}
+const all=()=>transact('readonly','getAll');const put=x=>transact('readwrite','put',x);const del=id=>transact('readwrite','delete',id);
+function download(blob,name){const u=URL.createObjectURL(blob),a=document.createElement('a');a.href=u;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(u),60000)}
+function el(tag,cls,txt){const n=document.createElement(tag);if(cls)n.className=cls;if(txt!==undefined)n.textContent=txt;return n}
+function btn(label,fn,cls){const b=el('button',cls||'',label);b.type='button';b.onclick=fn;return b}
+function audioFor(item){const a=el('audio','v434-audio');a.controls=true;a.preload='metadata';const u=URL.createObjectURL(item.blob);urls.push(u);a.src=u;return a}
+function showAnalysis(item,output){output.hidden=false;output.replaceChildren();output.append(el('strong','','Análise da gravação'));
+output.append(el('p','','A análise por IA de afinação e ritmo ainda depende de uma integração específica. Nenhum áudio foi enviado para serviços externos.'));
+const status=el('p','','Verificando características básicas do áudio no aparelho...');output.append(status);
+(async()=>{let ctx;try{const buffer=await item.blob.arrayBuffer();const AC=window.AudioContext||window.webkitAudioContext;if(!AC)throw Error('Análise local indisponível neste navegador');ctx=new AC();const decoded=await ctx.decodeAudioData(buffer);const length=decoded.length;const stride=Math.max(1,Math.floor(length/150000));let count=0,sum=0,peaks=0;for(let ch=0;ch<decoded.numberOfChannels;ch++){const data=decoded.getChannelData(ch);for(let i=0;i<data.length;i+=stride){const v=Math.abs(data[i]);sum+=v*v;count++;if(v>=.99)peaks++}}const rms=Math.sqrt(sum/Math.max(1,count));const seconds=Math.round(decoded.duration);const duration=Math.floor(seconds/60)+':'+String(seconds%60).padStart(2,'0');status.textContent='Duração: '+duration+' · Nível médio: '+(rms<.008?'muito baixo':rms<.04?'baixo':rms>.35?'alto':'adequado')+(peaks/count>.002?' · Possível distorção por volume elevado':'')+'.';}catch(e){status.textContent='Não foi possível medir este áudio neste aparelho: '+e.message}finally{try{await ctx?.close()}catch(e){}}})();}
+function card(item,latest){const c=el('div','recording-item v434-card');const heading=el('div','v434-heading');heading.append(el('strong','',latest?'Última gravação':item.songTitle||'Ensaio'));if(latest)heading.append(el('span','v434-song',item.songTitle||'Ensaio'));c.append(heading);const audio=audioFor(item);c.append(audio);const actions=el('div','recording-actions v434-actions');const output=el('div','v434-analysis');output.hidden=true;
+actions.append(btn('▶ Ouvir',()=>{if(audio.paused){document.querySelectorAll('#recordingsList audio').forEach(a=>{if(a!==audio)a.pause()});audio.play().catch(()=>{});}else audio.pause()},'v434-listen'));
+actions.append(btn('✦ Analisar IA',()=>showAnalysis(item,output),'v434-analyze'));
+actions.append(btn('↓ Salvar',()=>download(item.blob,'ensaio-'+new Date(item.created).toISOString().replace(/[:.]/g,'-')+(item.blob.type.includes('mp4')?'.m4a':'.webm')),'v434-save'));
+actions.append(btn('Excluir',async()=>{if(!confirm('Excluir definitivamente esta gravação deste aparelho?'))return;try{await del(item.id);await refresh()}catch(e){alert('Erro ao excluir: '+e.message)}},'v434-delete'));
+c.append(actions,output);return c}
+async function refresh(){const target=$('recordingsList');if(!target)return;urls.forEach(u=>URL.revokeObjectURL(u));urls=[];target.replaceChildren();let entries;try{entries=(await all()).sort((a,b)=>b.created-a.created)}catch(e){target.textContent='Não foi possível abrir as gravações: '+e.message;return}if(!entries.length){target.append(el('p','r-status','Nenhuma gravação salva ainda.'));return}target.append(card(entries[0],true));if(entries.length>1){const details=el('details','v434-older');const summary=el('summary','','Outras gravações ('+(entries.length-1)+')');details.append(summary);const inner=el('div','v434-old-list');entries.slice(1).forEach(x=>inner.append(card(x,false)));details.append(inner);target.append(details)}}
+window.repertorioSaveRecording=async(blob,songId,songTitle)=>{const status=$('recordStatus');if(status)status.textContent='Salvando gravação...';const item={id:'r'+Date.now()+'_'+Math.random().toString(36).slice(2),songId,songTitle,created:Date.now(),blob,rating:null,reference:false};try{await put(item);if(status)status.textContent='Gravação salva. Abra Histórico para ouvir ou analisar.';await refresh()}catch(e){if(status)status.textContent='Falha ao salvar; uma cópia será baixada.';download(blob,'ensaio-reserva-'+Date.now()+(blob.type.includes('mp4')?'.m4a':'.webm'))}};
 $('refreshRecordings')?.addEventListener('click',refresh);refresh();
 })();
 </script>
@@ -927,7 +927,7 @@ body.v416-history #v3rehearsal,body.v416-history #v3tuner,body.v416-history #v3m
 const $=id=>document.getElementById(id);
 const section=$('v3rehearsal'),select=$('rsong'),reader=$('rlyrics'),history=$('historyPanel'),open=$('r38HistoryBtn');
 if(!section||!select||!reader||!history||!open)return;
-const page=document.createElement('section');page.id='v416HistoryPage';page.innerHTML='<div class="v416-head"><button type="button" id="v416HistoryBack" aria-label="Voltar ao ensaio">← Voltar</button><h2>Histórico de ensaios</h2><span style="color:#c6a6ee">◷</span></div>';
+const page=document.createElement('section');page.id='v416HistoryPage';page.innerHTML='<div class="v416-head"><button type="button" id="v416HistoryBack" aria-label="Voltar ao ensaio">← Voltar</button><h2>Minhas gravações</h2><span style="color:#c6a6ee">◷</span></div>';
 section.after(page);page.append(history);
 function closeHistory(){document.body.classList.remove('v416-history');history.hidden=true;open.setAttribute('aria-expanded','false');window.scrollTo({top:0,behavior:'instant'});}
 function openHistory(){document.body.classList.add('v416-history');history.hidden=false;open.setAttribute('aria-expanded','true');$('refreshRecordings')?.click();window.scrollTo({top:0,behavior:'instant'});}
@@ -1126,7 +1126,7 @@ window.addEventListener('pagehide',stopLoop);
 </script>
 <script id="v429-fullscreen-nav-reset">document.querySelectorAll('.navigation .navitem').forEach(b=>b.addEventListener('click',()=>{document.body.classList.remove('r38-expanded');const full=document.getElementById('r38Full');if(full)full.textContent='⛶ Tela'}));</script>
 <style id="v431-rehearsal-matched-viewer">
-/* v4.33: same command hierarchy as the Repertorio reader, compact on mobile. */
+/* v4.34: same command hierarchy as the Repertorio reader, compact on mobile. */
 #v3rehearsal .rehearsal-toolbar{gap:7px!important;padding:11px!important}
 #v3rehearsal .r38-heading{margin:0!important}
 #v3rehearsal #rsong{margin:0!important;min-height:42px!important}
@@ -1226,4 +1226,22 @@ html body #v3rehearsal #v427ScrollPanel label input{min-width:0!important;flex:1
  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',fix,{once:true});else fix();
 })();
 </script>
-</body></html>
+<style id="v434-simple-history">
+#v416HistoryPage .recordings-list{display:grid!important;gap:10px!important}
+#v416HistoryPage .recording-item{padding:12px!important;display:grid;gap:9px}
+#v416HistoryPage .v434-heading{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+#v416HistoryPage .v434-heading strong{margin:0;font-size:14px}
+#v416HistoryPage .v434-song{font-size:12px;color:#c7b6dd}
+#v416HistoryPage .v434-audio{width:100%;height:38px;margin:0}
+#v416HistoryPage .v434-actions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;margin:0}
+#v416HistoryPage .v434-actions button{width:100%;min-width:0;padding:9px 5px!important;font-size:12px!important;min-height:36px!important;margin:0}
+#v416HistoryPage .v434-listen{background:#46316b!important}
+#v416HistoryPage .v434-analyze{background:#53318b!important}
+#v416HistoryPage .v434-save,#v416HistoryPage .v434-delete{opacity:.82}
+#v416HistoryPage .v434-analysis{padding:10px;background:#211b37;border:1px solid #634b80;border-radius:10px;font-size:12px;line-height:1.5}
+#v416HistoryPage .v434-analysis[hidden]{display:none!important}
+#v416HistoryPage .v434-analysis p{margin:6px 0 0}
+#v416HistoryPage .v434-older{border:1px solid #4c3a65;border-radius:12px;padding:10px}
+#v416HistoryPage .v434-older summary{cursor:pointer;font-weight:650;font-size:13px}
+#v416HistoryPage .v434-old-list{display:grid;gap:9px;margin-top:10px}
+</style></body></html>
